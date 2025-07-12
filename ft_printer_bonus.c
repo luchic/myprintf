@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:26 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/12 20:50:09 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/12 21:55:56 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -194,15 +194,69 @@ static int print_ptr(void *ptr, int fd)
 	return (print_long_hex((unsigned long)ptr, fd, 0) + res);
 }
 
-static int	ft_print_ptr(va_list ap, int fd)
+static int	get_len_num(void  *ptr)
+{
+	uintptr_t num;
+	int res;
+
+	num = (uintptr_t)ptr;
+	res = 0;
+	if (num == 0)
+		return (1);
+	while (num > 0)
+	{
+		num /= 16;
+		res++;
+	}
+	return (res);
+}
+
+static int	print_ptr_width(void *ptr, t_format *cur, int fd)
+{
+	int len_p;
+
+	len_p = get_len_num((unsigned long)ptr) + 2;
+	if (cur->flags & FLAG_MINUS)
+	{
+		if (print_ptr(ptr, fd) == -1)
+			return (-1);
+		if (fill_whitespace(cur->width - len_p, fd) == -1)
+			return (-1);
+	}
+	else
+	{
+		if (fill_whitespace(cur->width - len_p, fd) == -1)
+			return (-1);
+		if (print_ptr(ptr, fd) == -1)
+			return (-1);
+	}
+	return (ft_max(len_p, cur->width));
+}
+static int	ft_print_ptr(va_list ap, t_format *cur, int fd)
 {
 	void	*ptr;
 	int		len;
 
 	ptr = va_arg(ap, void *);
 	if (!ptr)
-		return (ft_putstr_fd("0x0", 1));
-	return (print_ptr(ptr, 1));
+	{
+		if (cur->flags & FLAG_MINUS)
+		{
+			if (ft_putstr_fd("0x0", fd) == -1)
+				return (-1);
+			if (fill_whitespace(cur->width - 3, fd) == -1)
+				return (-1);
+		}
+		else
+		{
+			if (fill_whitespace(cur->width - 3, fd) == -1)
+				return (-1);
+			if (ft_putstr_fd("0x0", fd) == -1)
+				return (-1);
+		}
+		return (ft_max(3, cur->width));
+	}
+	return (print_ptr_width(ptr, cur, fd));
 }
 
 static int ft_print_int(va_list ap, int fd)
@@ -256,7 +310,7 @@ static int	print_format(t_format *cur, va_list ap, int fd)
 	else if (cur->type == STR)
 		return (print_str(ap, cur, fd));
 	else if (cur->type == PTR)
-		return (ft_print_ptr(ap, fd));
+		return (ft_print_ptr(ap, cur, fd));
 	else if (cur->type == INT)
 		return (ft_print_int(ap, fd));
 	else if (cur->type == UINT)
