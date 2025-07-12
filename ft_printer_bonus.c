@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:26 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/12 21:55:56 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/12 22:36:49 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,14 +39,14 @@ static int ft_max(int a, int b)
 	return (b);
 }
 
-static int	fill_whitespace(int num, int fd)
+static int	fill_whitespace(int num, char char_to_fill, int fd)
 {
 	int	i;
 
 	i = 0;
 	while (i < num)
 	{
-		if (ft_putchar_fd(' ', fd) == -1)
+		if (ft_putchar_fd(char_to_fill, fd) == -1)
 			return (-1);
 		i++;
 	}
@@ -64,12 +64,12 @@ static int	print_char(va_list ap, t_format *cur, int fd)
 	{
 		if (ft_putchar_fd(c, fd) == -1)
 			return (-1);
-		if (fill_whitespace(cur->width - 1, fd) == -1)
+		if (fill_whitespace(cur->width - 1, ' ', fd) == -1)
 			return (-1);
 	}
 	else
 	{
-		if (fill_whitespace(cur->width - 1, fd) == -1)
+		if (fill_whitespace(cur->width - 1, ' ', fd) == -1)
 			return (-1);
 		if (ft_putchar_fd(c, fd) == -1)
 			return (-1);
@@ -97,12 +97,12 @@ int	print_string_in_prec(t_format *cur, char *str, int fd)
 	{
 		if (ft_putnstr_fd(str, str_len, fd) == -1)
 			return (-1);
-		if (fill_whitespace(cur->width - str_len, fd) == -1)
+		if (fill_whitespace(cur->width - str_len, ' ', fd) == -1)
 			return (-1);
 	}
 	else
 	{
-		if (fill_whitespace(cur->width - str_len, fd) == -1)
+		if (fill_whitespace(cur->width - str_len, ' ', fd) == -1)
 			return (-1);
 		if (ft_putnstr_fd(str, str_len, fd) == -1)
 			return (-1);
@@ -194,18 +194,40 @@ static int print_ptr(void *ptr, int fd)
 	return (print_long_hex((unsigned long)ptr, fd, 0) + res);
 }
 
-static int	get_len_num(void  *ptr)
+static int	get_len_num_base(unsigned long num, int base)
 {
-	uintptr_t num;
 	int res;
 
-	num = (uintptr_t)ptr;
 	res = 0;
+	if (base <= 1)
+		return (0); 
 	if (num == 0)
 		return (1);
 	while (num > 0)
 	{
-		num /= 16;
+		num /= base;
+		res++;
+	}
+	return (res);
+}
+
+static int	get_neglennum_base(long num, int base)
+{
+	int res;
+
+	res = 0;
+	if (base <= 1)
+		return (0);
+	if (num == 0)
+		return (1);
+	if (num < 0)
+	{
+		res++;
+		num *= -1;
+	}
+	while (num > 0)
+	{
+		num /= base;
 		res++;
 	}
 	return (res);
@@ -215,17 +237,17 @@ static int	print_ptr_width(void *ptr, t_format *cur, int fd)
 {
 	int len_p;
 
-	len_p = get_len_num((unsigned long)ptr) + 2;
+	len_p = get_len_num_base((unsigned long)ptr, 16) + 2;
 	if (cur->flags & FLAG_MINUS)
 	{
 		if (print_ptr(ptr, fd) == -1)
 			return (-1);
-		if (fill_whitespace(cur->width - len_p, fd) == -1)
+		if (fill_whitespace(cur->width - len_p, ' ', fd) == -1)
 			return (-1);
 	}
 	else
 	{
-		if (fill_whitespace(cur->width - len_p, fd) == -1)
+		if (fill_whitespace(cur->width - len_p, ' ', fd) == -1)
 			return (-1);
 		if (print_ptr(ptr, fd) == -1)
 			return (-1);
@@ -244,12 +266,12 @@ static int	ft_print_ptr(va_list ap, t_format *cur, int fd)
 		{
 			if (ft_putstr_fd("0x0", fd) == -1)
 				return (-1);
-			if (fill_whitespace(cur->width - 3, fd) == -1)
+			if (fill_whitespace(cur->width - 3, ' ', fd) == -1)
 				return (-1);
 		}
 		else
 		{
-			if (fill_whitespace(cur->width - 3, fd) == -1)
+			if (fill_whitespace(cur->width - 3, ' ', fd) == -1)
 				return (-1);
 			if (ft_putstr_fd("0x0", fd) == -1)
 				return (-1);
@@ -259,12 +281,48 @@ static int	ft_print_ptr(va_list ap, t_format *cur, int fd)
 	return (print_ptr_width(ptr, cur, fd));
 }
 
-static int ft_print_int(va_list ap, int fd)
+// TODO: ADD support for INT_MIN!!!
+static int ft_print_int_width(long num, t_format *cur, int fd)
+{
+	int		len;
+	int		len_n;
+	char	fill;
+
+	fill = ' ';
+	len_n = get_neglennum_base(num, 10);
+	if (cur->flags & (FLAG_DOT | FLAG_ZERO))
+	{
+		fill = '0';
+		if (num < 0)
+		{
+			num *= -1;
+			if (ft_putchar_fd('-', fd) == -1)
+				return (-1);
+		}
+	}
+	if (cur->flags & FLAG_MINUS)
+	{
+		if (ft_putnbr_fd(num, fd) == -1)
+			return (-1);
+		if (fill_whitespace(cur->width - len_n, fill, fd) == -1)
+			return (-1);
+	}
+	else
+	{
+		if (fill_whitespace(cur->width - len_n, fill, fd) == -1)
+			return (-1);
+		if (ft_putnbr_fd(num, fd) == -1)
+			return (-1);
+	}
+	return (ft_max(len_n, cur->width));
+}
+
+static int ft_print_int(va_list ap, t_format *cur, int fd)
 {
 	int	num;
 
 	num = va_arg(ap, int);
-	return (ft_putnbr_fd(num, fd));
+	return (ft_print_int_width(num, cur, fd));
 }
 
 static int ft_print_unit(va_list ap, t_format *cur, int fd)
@@ -312,7 +370,7 @@ static int	print_format(t_format *cur, va_list ap, int fd)
 	else if (cur->type == PTR)
 		return (ft_print_ptr(ap, cur, fd));
 	else if (cur->type == INT)
-		return (ft_print_int(ap, fd));
+		return (ft_print_int(ap, cur, fd));
 	else if (cur->type == UINT)
 		return (ft_print_unit(ap, cur, fd));
 	else if (cur->type == NONE && cur->format == '%')
