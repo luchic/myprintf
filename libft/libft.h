@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 12:24:52 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/12 20:23:29 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/13 13:42:02 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -391,6 +391,14 @@ int		ft_putnstr_fd(char *s, int n, int fd);
  */
 int		ft_putendl_fd(char *s, int fd);
 
+/**
+ * @brief  Outputs the integer ’n’ to the specified file descriptor.
+ * @param  n: The integer to output.
+ * @param  fd:   The file descriptor on which to write.
+ * @retval The number of written characters or -1 if an error.
+ */
+
+int		ft_putlnbr_fd(long n, int fd);
 /**
  * @brief  Outputs the integer ’n’ to the specified file descriptor.
  * @param  n:  The integer to output.
