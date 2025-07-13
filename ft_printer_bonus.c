@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:26 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/12 22:36:49 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/13 21:56:59 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -281,18 +281,23 @@ static int	ft_print_ptr(va_list ap, t_format *cur, int fd)
 	return (print_ptr_width(ptr, cur, fd));
 }
 
-// TODO: ADD support for INT_MIN!!!
 static int ft_print_int_width(long num, t_format *cur, int fd)
 {
 	int		len;
 	int		len_n;
 	char	fill;
+	int		len_fill;
 
 	fill = ' ';
 	len_n = get_neglennum_base(num, 10);
+	len_fill = cur->width;
 	if (cur->flags & (FLAG_DOT | FLAG_ZERO))
 	{
 		fill = '0';
+		if(cur->flags & FLAG_DOT)
+			len_fill = cur->precision;
+		if(cur->flags & FLAG_DOT && num < 0)
+			len_fill++;
 		if (num < 0)
 		{
 			num *= -1;
@@ -302,43 +307,120 @@ static int ft_print_int_width(long num, t_format *cur, int fd)
 	}
 	if (cur->flags & FLAG_MINUS)
 	{
-		if (ft_putnbr_fd(num, fd) == -1)
+		if (ft_putlnbr_fd(num, fd) == -1)
 			return (-1);
-		if (fill_whitespace(cur->width - len_n, fill, fd) == -1)
+		if (fill_whitespace(len_fill - len_n, fill, fd) == -1)
 			return (-1);
 	}
 	else
 	{
-		if (fill_whitespace(cur->width - len_n, fill, fd) == -1)
+		if (fill_whitespace(len_fill - len_n, fill, fd) == -1)
 			return (-1);
-		if (ft_putnbr_fd(num, fd) == -1)
+		if (ft_putlnbr_fd(num, fd) == -1)
 			return (-1);
 	}
-	return (ft_max(len_n, cur->width));
+	return (ft_max(len_n, len_fill));
 }
 
 static int ft_print_int(va_list ap, t_format *cur, int fd)
 {
 	int	num;
+	int	res;
 
 	num = va_arg(ap, int);
+	if (cur->flags & FLAG_PLUS && num >= 0)
+	{
+		if (ft_putchar_fd('+', fd) == -1)
+			return (-1);
+		res = ft_print_int_width(num, cur, fd);
+		if (res == -1)
+			return (-1);
+		return (res + 1);
+	}
 	return (ft_print_int_width(num, cur, fd));
 }
 
-static int ft_print_unit(va_list ap, t_format *cur, int fd)
+static int print_hex_ptr(unsigned long num, t_format *cur, int fd)
 {
-	unsigned long	num;
-
-	num = va_arg(ap, unsigned long);
+	int adder;
+	int res;
+	char *prefix;
+	
+	adder = 0;
+	if(cur->flags & FLAG_HASH && num)
+	{
+		if(cur->format == 'x')
+			prefix = "0x";
+		else
+			prefix = "0X";
+		if(ft_putstr_fd(prefix, fd) == -1)
+			return (-1);
+		adder = 2;
+	}
 	if (cur->format == 'x')
-		return (print_long_hex((unsigned long)num & 0xFFFFFFFF, fd, 0));
+	{
+		res = print_long_hex((unsigned long)num, fd, 0);
+		if (res == -1)
+			return (-1);
+		return (res + adder);
+	}
 	else if (cur->format == 'X')
-		return (print_long_hex((unsigned long)num & 0xFFFFFFFF, fd, 1));
-	else if (cur->format == 'u')
-		return (ft_putnbr_base_fd(((unsigned long)num) & 0xFFFFFFFF,
-				"0123456789", fd));
+	{
+		res = print_long_hex((unsigned long)num, fd, 1);
+		if (res == -1)
+			return (-1);
+		return (res + adder);
+	}
 	return (-1);
 }
+
+static int _ft_print_unit(unsigned long	num, t_format *cur, int fd)
+{
+	if (cur->format == 'x' || cur->format == 'X')
+		return (print_hex_ptr(num, cur, fd));
+	else if (cur->format == 'u')
+		return (ft_putnbr_base_fd(((unsigned long)num), "0123456789", fd));
+	return (-1);
+}
+// TODO: Now don't work mandatory part.
+static int ft_print_unit(va_list ap, t_format *cur, int fd)
+{
+	int len_u;
+	unsigned long	num;
+	char fill;
+	int len_fill;
+
+	fill = ' ';
+	if (cur->flags & (FLAG_DOT | FLAG_ZERO))
+		fill = '0';
+	num = va_arg(ap, unsigned long) & 0xFFFFFFFF;
+	if (cur->format == 'x' || cur->format == 'X')
+		len_u = get_len_num_base(num, 16);
+	else
+		len_u = get_len_num_base(num, 10);
+	if (cur->flags & FLAG_HASH && num)
+		len_u += 2;
+	if (cur->flags & FLAG_DOT)
+		len_fill = cur->precision;
+	else
+		len_fill = cur->width;
+	if (cur->flags & FLAG_MINUS)
+	{
+		if (_ft_print_unit(num, cur, fd) == -1)
+			return (-1);
+		if (fill_whitespace(len_fill - len_u, fill, fd) == -1)
+			return (-1);
+	}
+	else
+	{
+		if (fill_whitespace(len_fill - len_u, fill, fd) == -1)
+			return (-1);
+		if (_ft_print_unit(num, cur, fd) == -1)
+			return (-1);
+	}
+	return (ft_max(len_u, ft_max(cur->precision, cur->width)));
+}
+
 
 static int ft_print_percent(t_format *cur, int fd)
 {
