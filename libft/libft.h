@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 12:24:52 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/13 13:42:02 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/14 11:44:53 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,20 @@ int		ft_isdigit(int c);
  * @retval Return zero if character is not printable
  */
 int		ft_isprint(int c);
+
+/**
+ * @brief  Check if character is lowercase.
+ * @param  c: Current character.
+ * @retval Return 1 if character is lowercase othewise 0.
+ */
+int		ft_islower(int c);
+
+/**
+ * @brief  Check if character is uppercase.
+ * @param  c: Current character.
+ * @retval Return 1 if character is uppercase othewise 0.
+ */
+int		ft_isupper(int c);
 
 /**
  * @brief  The function looking for the first occurrence of c
@@ -352,11 +366,6 @@ char	*ft_strmapi(char const *s, char (*f)(unsigned int, char));
 void	ft_striteri(char *s, void (*f)(unsigned int, char*));
 
 /**
-	TODO: What should return put function?? size_t or int??
-
- */
- 
-/**
  * @brief  Outputs the character ’c’ to the specified file descriptor.
  * @param  c:  The character to output.
  * @param  fd: The file descriptor on which to write.
@@ -406,6 +415,42 @@ int		ft_putlnbr_fd(long n, int fd);
  * @retval The number of written characters or -1 if an error.
  */
 int		ft_putnbr_fd(int n, int fd);
+
+/**
+ * @brief  Outputs the unsigned long ’nbr’ to the specified file descriptor
+ * with a specified base.
+ * @param  nbr: The integer to output.
+ * @param  base: The base of number to output. 
+ * @param  fd: The file descriptor on which to write.
+ * @retval The number of written characters or -1 if an error.
+ */
+int		ft_putulnbr_base_fd(unsigned long nbr, char *base, int fd);
+
+/**
+ * @brief  Outputs the long ’nbr’ to the specified file descriptor
+ * with a specified base.
+ * @param  nbr: The integer to output.
+ * @param  base: The base of number to output. 
+ * @param  fd: The file descriptor on which to write.
+ * @retval The number of written characters or -1 if an error.
+ */
+int		ft_putlnbr_base_fd(long nbr, char *base, int fd);
+
+/**
+ * @brief  Return the minimal number of given two.
+ * @param  a: The first number.
+ * @param  b: The second number.
+ * @retval Minimal number.
+ */
+int		ft_min(int a, int b);
+
+/**
+ * @brief  Return the maximal number of given two.
+ * @param  a: The first number.
+ * @param  b: The second number.
+ * @retval Maximal number.
+ */
+int		ft_max(int a, int b);
 
 /**
  * @brief  Allocates memory (using malloc(3)) and returns a new node.
