@@ -6,12 +6,13 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:26 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/15 18:23:18 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/15 20:20:04 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "./libft/libft.h"
 #include "ft_printer.h"
+#include "utilits.h"
 #include <unistd.h>
 
 /*
@@ -74,6 +75,11 @@ int	print_string_in_prec(t_format *cur, char *str, int fd)
 	int	str_len;
 
 	res = 0;
+	// if ((cur->flags & (FLAG_DOT | FLAG_ZERO)) && cur->precision == 0)
+	// {
+	// 	str_len = ft_min(cur->width, (int)ft_strlen(str));
+	// 	return (ft_putnstr_fd(str, str_len, fd));
+	// }
 	if (cur->flags & FLAG_DOT)
 		str_len = ft_min(cur->precision, (int)ft_strlen(str));
 	else
@@ -248,56 +254,20 @@ static int	print_hex_ptr(unsigned long num, t_format *cur, int fd)
 	return (-1);
 }
 
-// static int	_ft_print_unit(unsigned long num, t_format *cur, int fd)
-// {
-// 	if (cur->format == 'x' || cur->format == 'X')
-// 		return (print_hex_ptr(num, cur, fd));
-// 	else if (cur->format == 'u')
-// 		return (ft_putnbr_base_fd(((unsigned long)num), "0123456789", fd));
-// 	return (-1);
-// }
-// // TODO: Now don't work mandatory part.
-// static int	ft_print_unit(va_list ap, t_format *cur, int fd)
-// {
-// 	int				len_u;
-// 	unsigned long	num;
-// 	char			fill;
-// 	int				len_fill;
-
-// 	fill = ' ';
-// 	if (cur->flags & (FLAG_DOT | FLAG_ZERO))
-// 		fill = '0';
-// 	num = va_arg(ap, unsigned long) & 0xFFFFFFFF;
-// 	if (cur->format == 'x' || cur->format == 'X')
-// 		len_u = get_len_num_base(num, 16);
-// 	else
-// 		len_u = get_len_num_base(num, 10);
-// 	if (cur->flags & FLAG_HASH && num)
-// 		len_u += 2;
-// 	if (cur->flags & FLAG_DOT)
-// 		len_fill = cur->precision;
-// 	else
-// 		len_fill = cur->width;
-// 	if (cur->flags & FLAG_MINUS)
-// 	{
-// 		if (_ft_print_unit(num, cur, fd) == -1)
-// 			return (-1);
-// 		if (fill_whitespace(len_fill - len_u, fill, fd) == -1)
-// 			return (-1);
-// 	}
-// 	else
-// 	{
-// 		if (fill_whitespace(len_fill - len_u, fill, fd) == -1)
-// 			return (-1);
-// 		if (_ft_print_unit(num, cur, fd) == -1)
-// 			return (-1);
-// 	}
-// 	return (ft_max(len_u, ft_max(cur->precision, cur->width)));
-// }
-
+// TODO: Check on dot flag
 static int	ft_print_percent(t_format *cur, int fd)
 {
-	return (ft_putchar_fd('%', fd));
+	if(!(cur->flags & FLAG_MINUS))
+	{
+		if(ft_fillspace(cur->width - 1, ' ', fd ) == -1)
+			return (-1);
+	}
+	if(ft_putchar_fd('%', fd) == -1)
+		return (-1);
+	if(cur->flags & FLAG_MINUS)
+		if(ft_fillspace(cur->width - 1, ' ', fd ) == -1)
+			return (-1);
+	return(ft_max(cur->width, 1));
 }
 
 /**
