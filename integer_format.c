@@ -6,13 +6,13 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:28:45 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/15 15:23:41 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/15 17:03:19 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "./libft/libft.h"
 #include "ft_parcer.h"
-#include <unistd.h>
+#include "utilits.h"
 
 /*
 • %c Prints a single character.
@@ -25,57 +25,6 @@
 • %X Prints a number in hexadecimal (base 16) uppercase format.
 • %% Prints a percent sign.
 */
-
-static int	ft_fillspace(int size, char char_to_fill, int fd)
-{
-	int	i;
-
-	i = 0;
-	while (i < size)
-	{
-		if (ft_putchar_fd(char_to_fill, fd) == -1)
-			return (-1);
-		i++;
-	}
-	return (ft_max(size, 0));
-}
-
-static int	ft_getsize_unsigend(unsigned long num, int base)
-{
-	int	res;
-
-	res = 0;
-	if (base <= 1)
-		return (0);
-	if (num == 0)
-		return (1);
-	while (num > 0)
-	{
-		num /= base;
-		res++;
-	}
-	return (res);
-}
-
-static int	ft_getsize_sigend(long num, int base)
-{
-	unsigned long	unum;
-
-	unum = num;
-	if (num < 0)
-	{
-		unum = (unsigned long)(-(num + 1) + 1);
-		return (ft_getsize_unsigend(unum, base) + 1);
-	}
-	return (ft_getsize_unsigend(unum, base));
-}
-
-static unsigned int	ft_unsigend(int num)
-{
-	if (num >= 0)
-		return ((unsigned int)num);
-	return ((unsigned int)(-(num + 1) + 1));
-}
 
 static int	ft_print_zero_flag(int num, t_format *cur, int fd)
 {
@@ -123,7 +72,6 @@ static int	ft_print_zero(int num, t_format *cur, int fd)
 
 static int	ft_print_sign(int num, t_format *cur, int fd)
 {
-	int		nsize;
 	int		res;
 	char	sign;
 
