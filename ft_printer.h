@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 15:50:25 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/12 12:15:12 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/15 17:02:54 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,5 +16,7 @@
 # include "ft_parcer.h"
 
 int	ft_print_format(t_format *cur, va_list ap, int fd);
+int	ft_print_int(va_list ap, t_format *cur, int fd);
+int	ft_print_unit(va_list ap, t_format *cur, int fd);
 
 #endif
