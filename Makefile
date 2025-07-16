@@ -1,71 +1,80 @@
 # Makefile for the ft_printf project
 NAME = libftprintf.a
-ONAME = $(NAME:.a=.o)
 
-# Source files
-SRC_FILES =	ft_printf.c \
-			ft_printer.c \
-			ft_parcer.c  \
+# folder with src code
+SRC = src
+
+PARCER = 		$(SRC)/parcer
+PRINTER = 		$(SRC)/printer
+TOOLS = 		$(SRC)/tools
+
+# Src files
+
+## Parcer
+SRC_PARCER = 	$(PARCER)/ft_parcer_bonus.c
+OBJ_PARCER = 	$(SRC_PARCER:.c=.o)
+
+## Printer
+SRC_PRINTER = 	$(PRINTER)/ft_printer_bonus.c \
+				$(PRINTER)/integer_format.c \
+				$(PRINTER)/string_format.c \
+				$(PRINTER)/uinteger_format.c
+
+OBJ_PRINTER = 	$(SRC_PRINTER:.c=.o)
+
+## Tools
+SRC_TOOLS = 	$(TOOLS)/utilits.c
+OBJ_TOOLS = 	$(SRC_TOOLS:.c=.o)
+
+## ft_printf.c
+SRC_PRINTF =	$(SRC)/ft_printf.c
+OBJ_PRINTF =	$(SRC_PRINTF:.c=.o)
 
 
-OBJ_FILES = $(SRC_FILES:.c=.o)
+# Libft
+DLIBFT = libft
+LIBFT = $(DLIBFT)/libft.a
+FT = ft
 
-
-# Bonus
-SRC_BONUS = ft_printf.c \
-			ft_printer_bonus.c \
-			ft_parcer_bonus.c
-OBJ_BONUS = $(SRC_BONUS:.c=.o)
-
-# Libft library
-KURZNAME = ft
-LIBFOLDER = libft
-LIBNAME = lib$(KURZNAME).a
-
-FULL_LIB = $(LIBFOLDER)/$(LIBNAME)
+# For tests
+MAIN = $(SRC)/main.c
+TOUT = a.out
+# Header
+HEADER = includes
 
 # Compiler and flags
-CFLAGS = #-Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -I$(HEADER) -I.
 CDEGUG = -g
 CC = cc
 
-
 all : $(NAME)
 
-# prog : $(SRC_FILES) $(FULL_LIB)
-# 	$(CC) $(CDEGUG) -o a.out $(SRC_FILES) $(FULL_LIB)
-main : main.c $(NAME) $(SRC_FILES) $(KURZNAME)
-	$(CC) $(CDEGUG) -o a.out main.c $(SRC_FILES) -L$(LIBFOLDER) -l$(KURZNAME)
+bonus : $(NAME)
 
-bmain : main.c $(NAME) $(SRC_BONUS) $(KURZNAME)
-	$(CC) $(CDEGUG) -o a.out main.c $(SRC_BONUS) -L$(LIBFOLDER) -l$(KURZNAME)
+debug : $(MAIN) $(SRC_PARCER) $(SRC_PRINTER) $(SRC_PRINTF) $(SRC_TOOLS) $(FT)
+	$(CC) $(CDEGUG) -I. -I$(HEADER) -o $(TOUT) $(MAIN) $(SRC_PARCER) $(SRC_PRINTER) $(SRC_PRINTF) $(SRC_TOOLS) -L$(DLIBFT) -l$(FT)
 
-# $(NAME) : $(OBJ_FILES) $(FULL_LIB)
-# 	ar rcs $@ $(OBJ_FILES)
+$(NAME) : $(OBJ_PRINTF) $(OBJ_PARCER) $(OBJ_PRINTER) $(OBJ_TOOLS) $(LIBFT)
+	ar rcs $@ $(OBJ_PRINTF) $(OBJ_PARCER) $(OBJ_PRINTER) $(OBJ_TOOLS)
 
-$(NAME) : $(OBJ_BONUS) $(FULL_LIB)
-	ar rcs $@ $(OBJ_BONUS)
+$(FT) :
+	make -C $(DLIBFT) bonus
+	make -C $(DLIBFT) clean
 
-bonus : $(OBJ_BONUS) $(FULL_LIB)
-	ar rcs $@ $(OBJ_BONUS)
-
-$(KURZNAME) :
-	cd $(LIBFOLDER) && make bonus && make clean && cd ..
-$(FULL_LIB) :
-	cd $(LIBFOLDER) && make bonus && make clean && cd ..
-	mv ./$(LIBFOLDER)/$(LIBNAME) $(NAME)
-
-# %.o : %.c
-# 	$(CC) $(CFLAGS) -o $@ -c $<
+$(LIBFT) :
+	make -C $(DLIBFT) bonus
+	make -C $(DLIBFT) clean
+	mv ./$(LIBFT) $(NAME)
 
 re : fclean all
 
 fclean : clean
 	rm -f $(NAME)
-	cd $(LIBFOLDER) && make fclean && cd ..
+	make -C $(DLIBFT) fclean
 
 clean : 
-	rm -f $(OBJ_FILES)
-	cd $(LIBFOLDER) && make clean && cd ..
+	rm -f $(OBJ_PRINTF) $(OBJ_PARCER) $(OBJ_PRINTER) $(OBJ_TOOLS)
+	rm -f $(TOUT)
+	make -C $(DLIBFT) fclean
 
-.PHONY: all clean fclean re bonus prog
+.PHONY: all clean fclean re bonus debug
