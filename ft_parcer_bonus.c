@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:22 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/12 18:44:14 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/15 20:54:10 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -150,6 +150,8 @@ static size_t skip_digit(const char *format, t_format *cur)
 
 	num = ft_atoi(format);
 	if (*(format - 1) == '.')
+		cur->precision = num;
+	else if (*(format - 2) == '.' && *(format - 2) == '.' && *(format - 1) == '0')
 		cur->precision = num;
 	else
 		cur->width = num;

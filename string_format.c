@@ -1,0 +1,54 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   string_format.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/15 20:31:55 by nluchini          #+#    #+#             */
+/*   Updated: 2025/07/16 11:35:26 by nluchini         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "ft_printer.h"
+#include "utilits.h"
+#include "libft/libft.h"
+
+int	print_string_in_prec(t_format *cur, char *str, int fd)
+{
+	int	res;
+	int	str_len;
+
+	res = 0;
+	if (cur->flags & FLAG_DOT)
+		str_len = ft_min(cur->precision, (int)ft_strlen(str));
+	else
+		str_len = (int)ft_strlen(str);
+	if (cur->width == 0)
+		return (ft_putnstr_fd(str, str_len, fd));
+	if (cur->flags & FLAG_MINUS)
+	{
+		if (ft_putnstr_fd(str, str_len, fd) == -1)
+			return (-1);
+		if (ft_fillspace(cur->width - str_len, ' ', fd) == -1)
+			return (-1);
+	}
+	else
+	{
+		if (ft_fillspace(cur->width - str_len, ' ', fd) == -1)
+			return (-1);
+		if (ft_putnstr_fd(str, str_len, fd) == -1)
+			return (-1);
+	}
+	return (ft_max(str_len, cur->width));
+}
+
+int	print_str(va_list ap, t_format *cur, int fd)
+{
+	char	*str;
+
+	str = va_arg(ap, char *);
+	if (!str)
+		str = "(null)";
+	return (print_string_in_prec(cur, str, fd));
+}
