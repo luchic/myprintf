@@ -6,11 +6,11 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:28:45 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/15 17:03:19 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/16 16:57:15 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./libft/libft.h"
+#include "libft.h"
 #include "ft_parcer.h"
 #include "utilits.h"
 
@@ -29,7 +29,6 @@
 static int	ft_print_zero_flag(int num, t_format *cur, int fd)
 {
 	int				nsize;
-	int				res;
 	int				dopp;
 	unsigned int	unum;
 
@@ -69,7 +68,6 @@ static int	ft_print_zero(int num, t_format *cur, int fd)
 	return (ft_max(res, cur->precision));
 }
 
-
 static int	ft_print_sign(int num, t_format *cur, int fd)
 {
 	int		res;
@@ -92,7 +90,6 @@ static int	ft_print_sign(int num, t_format *cur, int fd)
 	return (ft_print_zero(num, cur, fd));
 }
 
-/* Flag - and */
 static int	ft_size_output(int num, t_format *cur)
 {
 	int	size;

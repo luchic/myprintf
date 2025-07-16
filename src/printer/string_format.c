@@ -6,20 +6,18 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 20:31:55 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/16 11:35:26 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/16 17:48:59 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printer.h"
 #include "utilits.h"
-#include "libft/libft.h"
+#include "libft.h"
 
 int	print_string_in_prec(t_format *cur, char *str, int fd)
 {
-	int	res;
 	int	str_len;
 
-	res = 0;
 	if (cur->flags & FLAG_DOT)
 		str_len = ft_min(cur->precision, (int)ft_strlen(str));
 	else

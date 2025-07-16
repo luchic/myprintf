@@ -6,11 +6,11 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 15:44:21 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/15 15:48:35 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/16 15:50:12 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft/libft.h"
+#include "libft.h"
 
 int	ft_fillspace(int size, char char_to_fill, int fd)
 {
@@ -26,6 +26,7 @@ int	ft_fillspace(int size, char char_to_fill, int fd)
 	return (ft_max(size, 0));
 }
 
+// TODO: Change function name. Cose base is confusing with that name
 int	ft_getsize_unsigend(unsigned long num, int base)
 {
 	int	res;

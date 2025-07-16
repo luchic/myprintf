@@ -6,11 +6,11 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 15:27:36 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/15 17:47:10 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/16 15:49:15 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./libft/libft.h"
+#include "libft.h"
 #include "ft_parcer.h"
 #include "utilits.h"
 
