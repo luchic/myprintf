@@ -19,15 +19,15 @@ SRC_PRINTER = 	$(PRINTER)/ft_printer.c \
 				$(PRINTER)/ft_print_integer.c \
 				$(PRINTER)/ft_print_pointer.c \
 				$(PRINTER)/ft_print_string.c \
-				$(PRINTER)/ft_print_uinteger.c
+				$(PRINTER)/ft_print_uinteger.c \
+				$(PRINTER)/ft_ptr_format.c
 OBJ_PRINTER = 	$(SRC_PRINTER:.c=.o)
 
 ## Tools
 SRC_TOOLS = 	$(TOOLS)/ft_utilits.c \
 				$(TOOLS)/ft_flag_tools.c \
 				$(TOOLS)/ft_flag_setuper.c \
-				$(TOOLS)/ft_ptr_checker.c \
-				$(TOOLS)/ft_ptr_tools.c
+				$(TOOLS)/ft_ptr_checker.c
 OBJ_TOOLS = 	$(SRC_TOOLS:.c=.o)
 
 ## ft_printf.c

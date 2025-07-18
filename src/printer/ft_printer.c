@@ -6,14 +6,13 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:26 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 16:31:57 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/18 17:35:41 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printer.h"
 #include "libft.h"
 #include "utilits.h"
-#include <unistd.h>
 
 static int	fill_whitespace(int num, char char_to_fill, int fd)
 {
