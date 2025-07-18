@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 15:50:25 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/17 11:02:27 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/18 15:32:08 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,10 @@
 
 # include "ft_parcer.h"
 
-# if defined (__linux__)
+# if defined(__linux__)
 #  define PTRNULL "(nil)"
 #  define NPTRSIZE 5
-# elif defined (__APPLE__)
+# elif defined(__APPLE__)
 #  define PTRNULL "0x0"
 #  define NPTRSIZE 3
 # endif
