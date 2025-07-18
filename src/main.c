@@ -396,17 +396,425 @@ void test_null_pointer(void)
     printf("\n");
 }
 
+void test_u_specifier(void)
+{
+    printf("=== Testing %%u specifier ===\n\n");
+    
+    unsigned int values[] = {0, 1, 42, 123, 1000, 65535, 4294967295U, UINT_MAX};
+    int num_values = sizeof(values) / sizeof(values[0]);
+    
+    // Basic %u tests
+    printf("--- Basic %%u tests ---\n");
+    for (int i = 0; i < num_values; i++) {
+        TEST_PRINTF("Value %u: %u\n", i, values[i]);
+    }
+    printf("\n");
+    
+    // Width tests
+    printf("--- Width tests ---\n");
+    TEST_PRINTF("Width 10: '%10u'\n", 42u);
+    TEST_PRINTF("Width 5: '%5u'\n", 42u);
+    TEST_PRINTF("Width 1: '%1u'\n", 42u);
+    TEST_PRINTF("Width 0: '%0u'\n", 42u);
+    TEST_PRINTF("Width 15: '%15u'\n", 1234567890u);
+    printf("\n");
+    
+    // Left-aligned tests
+    printf("--- Left-aligned tests ---\n");
+    TEST_PRINTF("Left 10: '%-10u'\n", 42u);
+    TEST_PRINTF("Left 5: '%-5u'\n", 42u);
+    TEST_PRINTF("Left 15: '%-15u'\n", 1234567890u);
+    printf("\n");
+    
+    // Zero-padded tests
+    printf("--- Zero-padded tests ---\n");
+    TEST_PRINTF("Zero 10: '%010u'\n", 42u);
+    TEST_PRINTF("Zero 5: '%05u'\n", 42u);
+    TEST_PRINTF("Zero 8: '%08u'\n", 123u);
+    TEST_PRINTF("Zero 15: '%015u'\n", 1234567890u);
+    printf("\n");
+    
+    // Plus flag tests (should be ignored for %u)
+    printf("--- Plus flag tests (should be ignored) ---\n");
+    TEST_PRINTF("Plus: '%+u'\n", 42u);
+    TEST_PRINTF("Plus width: '%+10u'\n", 42u);
+    TEST_PRINTF("Plus zero: '%+010u'\n", 42u);
+    printf("\n");
+    
+    // Space flag tests (should be ignored for %u)
+    printf("--- Space flag tests (should be ignored) ---\n");
+    TEST_PRINTF("Space: '% u'\n", 42u);
+    TEST_PRINTF("Space width: '% 10u'\n", 42u);
+    TEST_PRINTF("Space zero: '% 010u'\n", 42u);
+    printf("\n");
+    
+    // Hash flag tests (should be ignored for %u)
+    printf("--- Hash flag tests (should be ignored) ---\n");
+    TEST_PRINTF("Hash: '%#u'\n", 42u);
+    TEST_PRINTF("Hash width: '%#10u'\n", 42u);
+    TEST_PRINTF("Hash zero: '%#010u'\n", 42u);
+    printf("\n");
+    
+    // Precision tests
+    printf("--- Precision tests ---\n");
+    TEST_PRINTF("Precision 5: '%.5u'\n", 42u);
+    TEST_PRINTF("Precision 10: '%.10u'\n", 42u);
+    TEST_PRINTF("Precision 0: '%.0u'\n", 42u);
+    TEST_PRINTF("Precision 0 zero: '%.0u'\n", 0u);
+    TEST_PRINTF("Precision 3: '%.3u'\n", 1u);
+    printf("\n");
+    
+    // Width + Precision tests
+    printf("--- Width + Precision tests ---\n");
+    TEST_PRINTF("W10 P5: '%10.5u'\n", 42u);
+    TEST_PRINTF("W5 P10: '%5.10u'\n", 42u);
+    TEST_PRINTF("W15 P8: '%15.8u'\n", 12345u);
+    printf("\n");
+    
+    // Combined flags tests
+    printf("--- Combined flags tests ---\n");
+    TEST_PRINTF("Left + Zero: '%-010u'\n", 42u);
+    TEST_PRINTF("All flags: '%+-0 #10.5u'\n", 42u);
+    TEST_PRINTF("Complex: '%+-0 #15.8u'\n", 1234567u);
+    printf("\n");
+}
+
+void test_x_specifier(void)
+{
+    printf("=== Testing %%x specifier ===\n\n");
+    
+    unsigned int values[] = {0, 1, 10, 15, 16, 255, 256, 4095, 4096, 65535, 0xDEADBEEF, UINT_MAX};
+    int num_values = sizeof(values) / sizeof(values[0]);
+    
+    // Basic %x tests
+    printf("--- Basic %%x tests ---\n");
+    for (int i = 0; i < num_values; i++) {
+        TEST_PRINTF("Value %u: %x\n", i, values[i]);
+    }
+    printf("\n");
+    
+    // Width tests
+    printf("--- Width tests ---\n");
+    TEST_PRINTF("Width 10: '%10x'\n", 0xABCu);
+    TEST_PRINTF("Width 5: '%5x'\n", 0xABCu);
+    TEST_PRINTF("Width 1: '%1x'\n", 0xABCu);
+    TEST_PRINTF("Width 12: '%12x'\n", 0xDEADBEEFu);
+    printf("\n");
+    
+    // Left-aligned tests
+    printf("--- Left-aligned tests ---\n");
+    TEST_PRINTF("Left 10: '%-10x'\n", 0xABCu);
+    TEST_PRINTF("Left 5: '%-5x'\n", 0xABCu);
+    TEST_PRINTF("Left 12: '%-12x'\n", 0xDEADBEEFu);
+    printf("\n");
+    
+    // Zero-padded tests
+    printf("--- Zero-padded tests ---\n");
+    TEST_PRINTF("Zero 10: '%010x'\n", 0xABCu);
+    TEST_PRINTF("Zero 5: '%05x'\n", 0xABCu);
+    TEST_PRINTF("Zero 8: '%08x'\n", 0x123u);
+    TEST_PRINTF("Zero 12: '%012x'\n", 0xDEADBEEFu);
+    printf("\n");
+    
+    // Hash flag tests (0x prefix)
+    printf("--- Hash flag tests (0x prefix) ---\n");
+    TEST_PRINTF("Hash: '%#x'\n", 0xABCu);
+    TEST_PRINTF("Hash zero: '%#x'\n", 0u);
+    TEST_PRINTF("Hash width: '%#10x'\n", 0xABCu);
+    TEST_PRINTF("Hash zero pad: '%#010x'\n", 0xABCu);
+    TEST_PRINTF("Hash left: '%-#10x'\n", 0xABCu);
+    printf("\n");
+    
+    // Precision tests
+    printf("--- Precision tests ---\n");
+    TEST_PRINTF("Precision 5: '%.5x'\n", 0xABCu);
+    TEST_PRINTF("Precision 10: '%.10x'\n", 0xABCu);
+    TEST_PRINTF("Precision 0: '%.0x'\n", 0xABCu);
+    TEST_PRINTF("Precision 0 zero: '%.0x'\n", 0u);
+    TEST_PRINTF("Precision 3: '%.3x'\n", 0x1u);
+    printf("\n");
+    
+    // Hash + Precision tests
+    printf("--- Hash + Precision tests ---\n");
+    TEST_PRINTF("Hash P5: '%#.5x'\n", 0xABCu);
+    TEST_PRINTF("Hash P10: '%#.10x'\n", 0xABCu);
+    TEST_PRINTF("Hash P0: '%#.0x'\n", 0xABCu);
+    TEST_PRINTF("Hash P0 zero: '%#.0x'\n", 0u);
+    printf("\n");
+    
+    // Combined flags tests
+    printf("--- Combined flags tests ---\n");
+    TEST_PRINTF("Hash + Width: '%#15x'\n", 0xDEADBEEFu);
+    TEST_PRINTF("Hash + Zero: '%#015x'\n", 0xDEADBEEFu);
+    TEST_PRINTF("Hash + Left: '%-#15x'\n", 0xDEADBEEFu);
+    TEST_PRINTF("Hash + W + P: '%#15.8x'\n", 0xABCDu);
+    printf("\n");
+}
+
+void test_X_specifier(void)
+{
+    printf("=== Testing %%X specifier ===\n\n");
+    
+    unsigned int values[] = {0, 1, 10, 15, 16, 255, 256, 4095, 4096, 65535, 0xDEADBEEF, UINT_MAX};
+    int num_values = sizeof(values) / sizeof(values[0]);
+    
+    // Basic %X tests
+    printf("--- Basic %%X tests ---\n");
+    for (int i = 0; i < num_values; i++) {
+        TEST_PRINTF("Value %u: %X\n", i, values[i]);
+    }
+    printf("\n");
+    
+    // Width tests
+    printf("--- Width tests ---\n");
+    TEST_PRINTF("Width 10: '%10X'\n", 0xABCu);
+    TEST_PRINTF("Width 5: '%5X'\n", 0xABCu);
+    TEST_PRINTF("Width 1: '%1X'\n", 0xABCu);
+    TEST_PRINTF("Width 12: '%12X'\n", 0xDEADBEEFu);
+    printf("\n");
+    
+    // Left-aligned tests
+    printf("--- Left-aligned tests ---\n");
+    TEST_PRINTF("Left 10: '%-10X'\n", 0xABCu);
+    TEST_PRINTF("Left 5: '%-5X'\n", 0xABCu);
+    TEST_PRINTF("Left 12: '%-12X'\n", 0xDEADBEEFu);
+    printf("\n");
+    
+    // Zero-padded tests
+    printf("--- Zero-padded tests ---\n");
+    TEST_PRINTF("Zero 10: '%010X'\n", 0xABCu);
+    TEST_PRINTF("Zero 5: '%05X'\n", 0xABCu);
+    TEST_PRINTF("Zero 8: '%08X'\n", 0x123u);
+    TEST_PRINTF("Zero 12: '%012X'\n", 0xDEADBEEFu);
+    printf("\n");
+    
+    // Hash flag tests (0X prefix)
+    printf("--- Hash flag tests (0X prefix) ---\n");
+    TEST_PRINTF("Hash: '%#X'\n", 0xABCu);
+    TEST_PRINTF("Hash zero: '%#X'\n", 0u);
+    TEST_PRINTF("Hash width: '%#10X'\n", 0xABCu);
+    TEST_PRINTF("Hash zero pad: '%#010X'\n", 0xABCu);
+    TEST_PRINTF("Hash left: '%-#10X'\n", 0xABCu);
+    printf("\n");
+    
+    // Precision tests
+    printf("--- Precision tests ---\n");
+    TEST_PRINTF("Precision 5: '%.5X'\n", 0xABCu);
+    TEST_PRINTF("Precision 10: '%.10X'\n", 0xABCu);
+    TEST_PRINTF("Precision 0: '%.0X'\n", 0xABCu);
+    TEST_PRINTF("Precision 0 zero: '%.0X'\n", 0u);
+    TEST_PRINTF("Precision 3: '%.3X'\n", 0x1u);
+    printf("\n");
+    
+    // Hash + Precision tests
+    printf("--- Hash + Precision tests ---\n");
+    TEST_PRINTF("Hash P5: '%#.5X'\n", 0xABCu);
+    TEST_PRINTF("Hash P10: '%#.10X'\n", 0xABCu);
+    TEST_PRINTF("Hash P0: '%#.0X'\n", 0xABCu);
+    TEST_PRINTF("Hash P0 zero: '%#.0X'\n", 0u);
+    printf("\n");
+    
+    // Combined flags tests
+    printf("--- Combined flags tests ---\n");
+    TEST_PRINTF("Hash + Width: '%#15X'\n", 0xDEADBEEFu);
+    TEST_PRINTF("Hash + Zero: '%#015X'\n", 0xDEADBEEFu);
+    TEST_PRINTF("Hash + Left: '%-#15X'\n", 0xDEADBEEFu);
+    TEST_PRINTF("Hash + W + P: '%#15.8X'\n", 0xABCDu);
+    printf("\n");
+}
+
+void test_mixed_formats(void)
+{
+    printf("=== Testing mixed u/x/X formats ===\n\n");
+    
+    unsigned int value = 255;
+    
+    printf("--- Same value in different formats ---\n");
+    TEST_PRINTF("Value %u in formats: %%u=%u, %%x=%x, %%X=%X\n", value, value, value, value);
+    TEST_PRINTF("Value %u formatted: '%10u' '%10x' '%10X'\n", value, value, value, value);
+    TEST_PRINTF("Value %u with hash: '%u' '%#x' '%#X'\n", value, value, value, value);
+    printf("\n");
+    
+    printf("--- Edge cases ---\n");
+    TEST_PRINTF("Zero: u=%u, x=%x, X=%X\n", 0u, 0u, 0u);
+    TEST_PRINTF("Zero hash: u=%u, x=%#x, X=%#X\n", 0u, 0u, 0u);
+    TEST_PRINTF("Zero precision: u=%.0u, x=%.0x, X=%.0X\n", 0u, 0u, 0u);
+    TEST_PRINTF("Zero hash+precision: u=%.0u, x=%#.0x, X=%#.0X\n", 0u, 0u, 0u);
+    printf("\n");
+    
+    printf("--- Large values ---\n");
+    unsigned int large = UINT_MAX;
+    TEST_PRINTF("UINT_MAX: u=%u, x=%x, X=%X\n", large, large, large);
+    TEST_PRINTF("UINT_MAX formatted: '%15u' '%15x' '%15X'\n", large, large, large);
+    TEST_PRINTF("UINT_MAX with hash: '%u' '%#x' '%#X'\n", large, large, large);
+    printf("\n");
+}
+
+void test_conflicting_flags(void)
+{
+    printf("=== Testing CONFLICTING FLAGS ===\n\n");
+    
+    // Test values
+    int num = 42;
+    unsigned int unum = 42u;
+    char *str = "Hello";
+    void *ptr = &num;
+    
+    printf("*** 1. LEFT ALIGN (-) vs ZERO PAD (0) - Left should win ***\n");
+    TEST_PRINTF("'%-010d'\n", num);
+    TEST_PRINTF("'%-05d'\n", num);
+    TEST_PRINTF("'%-08d'\n", -num);
+    TEST_PRINTF("'%-012u'\n", unum);
+    TEST_PRINTF("'%-010x'\n", unum);
+    TEST_PRINTF("'%-010X'\n", unum);
+    TEST_PRINTF("'%-015p'\n", ptr);
+    TEST_PRINTF("'%-010s'\n", str);
+    printf("\n");
+    
+    printf("*** 2. PLUS (+) vs SPACE ( ) - Plus should win ***\n");
+    TEST_PRINTF("'%+ d'\n", num);
+    TEST_PRINTF("'% +d'\n", num);
+    TEST_PRINTF("'%+ 10d'\n", num);
+    TEST_PRINTF("'% +10d'\n", num);
+    TEST_PRINTF("'%+ d'\n", -num);
+    TEST_PRINTF("'% +d'\n", -num);
+    TEST_PRINTF("'%+ 015d'\n", num);
+    TEST_PRINTF("'% +015d'\n", num);
+    printf("\n");
+    
+    printf("*** 3. MULTIPLE ORDER TESTS - Different flag orders ***\n");
+    TEST_PRINTF("'%+-0 #15d'\n", num);
+    TEST_PRINTF("'%-+0 #15d'\n", num);
+    TEST_PRINTF("'%0-+ #15d'\n", num);
+    TEST_PRINTF("'% +-0#15d'\n", num);
+    TEST_PRINTF("'%#0 -+15d'\n", num);
+    TEST_PRINTF("'%+ -0#15d'\n", num);
+    printf("\n");
+    
+    printf("*** 4. PRECISION vs ZERO PAD - Precision should override zero for numbers ***\n");
+    TEST_PRINTF("'%08.5d'\n", num);
+    TEST_PRINTF("'%010.3d'\n", num);
+    TEST_PRINTF("'%015.8d'\n", num);
+    TEST_PRINTF("'%05.0d'\n", num);
+    TEST_PRINTF("'%08.5u'\n", unum);
+    TEST_PRINTF("'%010.3x'\n", unum);
+    TEST_PRINTF("'%012.6X'\n", unum);
+    printf("\n");
+    
+    printf("*** 5. PRECISION vs ZERO PAD for ZERO VALUE ***\n");
+    TEST_PRINTF("'%08.5d'\n", 0);
+    TEST_PRINTF("'%010.0d'\n", 0);
+    TEST_PRINTF("'%05.0u'\n", 0u);
+    TEST_PRINTF("'%08.0x'\n", 0u);
+    TEST_PRINTF("'%010.0X'\n", 0u);
+    printf("\n");
+    
+    printf("*** 6. HASH (#) with ZERO VALUES ***\n");
+    TEST_PRINTF("'%#x'\n", 0u);
+    TEST_PRINTF("'%#X'\n", 0u);
+    TEST_PRINTF("'%#10x'\n", 0u);
+    TEST_PRINTF("'%#010x'\n", 0u);
+    TEST_PRINTF("'%#.5x'\n", 0u);
+    TEST_PRINTF("'%#10.5x'\n", 0u);
+    TEST_PRINTF("'%#.0x'\n", 0u);
+    TEST_PRINTF("'%#.0X'\n", 0u);
+    printf("\n");
+    
+    printf("*** 7. HASH (#) with PRECISION ***\n");
+    TEST_PRINTF("'%#.5x'\n", 0xABCu);
+    TEST_PRINTF("'%#10.5x'\n", 0xABCu);
+    TEST_PRINTF("'%#010.5x'\n", 0xABCu);
+    TEST_PRINTF("'%#-10.5x'\n", 0xABCu);
+    TEST_PRINTF("'%#.5X'\n", 0xABCu);
+    TEST_PRINTF("'%#10.5X'\n", 0xABCu);
+    printf("\n");
+    
+    printf("*** 8. IMPOSSIBLE FLAG COMBINATIONS ***\n");
+    // These should be ignored for their respective specifiers
+    TEST_PRINTF("'%+u'\n", unum);        // + ignored for unsigned
+    TEST_PRINTF("'% u'\n", unum);        // space ignored for unsigned
+    TEST_PRINTF("'%+x'\n", unum);        // + ignored for hex
+    TEST_PRINTF("'% X'\n", unum);        // space ignored for hex
+    TEST_PRINTF("'%+p'\n", ptr);         // + ignored for pointer
+    TEST_PRINTF("'% p'\n", ptr);         // space ignored for pointer
+    TEST_PRINTF("'%+s'\n", str);         // + ignored for string
+    TEST_PRINTF("'% s'\n", str);         // space ignored for string
+    TEST_PRINTF("'%#u'\n", unum);        // # ignored for unsigned
+    TEST_PRINTF("'%#d'\n", num);         // # ignored for decimal
+    TEST_PRINTF("'%#s'\n", str);         // # ignored for string
+    TEST_PRINTF("'%#p'\n", ptr);         // # ignored for pointer
+    printf("\n");
+    
+    printf("*** 9. PRECISION with WRONG SPECIFIERS ***\n");
+    TEST_PRINTF("'%.5p'\n", ptr);        // precision ignored for pointer
+    TEST_PRINTF("'%10.5p'\n", ptr);      // precision ignored for pointer
+    TEST_PRINTF("'%-.5p'\n", ptr);       // precision ignored for pointer
+    printf("\n");
+    
+    printf("*** 10. EXTREME COMBINATIONS ***\n");
+    TEST_PRINTF("'%+-0 #20.10d'\n", num);
+    TEST_PRINTF("'%+-0 #20.10u'\n", unum);
+    TEST_PRINTF("'%+-0 #20.10x'\n", unum);
+    TEST_PRINTF("'%+-0 #20.10X'\n", unum);
+    TEST_PRINTF("'%+-0 #20.10s'\n", str);
+    TEST_PRINTF("'%+-0 #20.10p'\n", ptr);
+    printf("\n");
+    
+    printf("*** 11. NEGATIVE VALUES with CONFLICTING FLAGS ***\n");
+    int neg = -42;
+    TEST_PRINTF("'%+ d'\n", neg);
+    TEST_PRINTF("'% +d'\n", neg);
+    TEST_PRINTF("'%+-10d'\n", neg);
+    TEST_PRINTF("'%+ 010d'\n", neg);
+    TEST_PRINTF("'% +010d'\n", neg);
+    TEST_PRINTF("'%+-0 10d'\n", neg);
+    printf("\n");
+    
+    printf("*** 12. ZERO with CONFLICTING FLAGS ***\n");
+    TEST_PRINTF("'%+ d'\n", 0);
+    TEST_PRINTF("'% +d'\n", 0);
+    TEST_PRINTF("'%+-10d'\n", 0);
+    TEST_PRINTF("'%+ 010d'\n", 0);
+    TEST_PRINTF("'%+-0 10.5d'\n", 0);
+    TEST_PRINTF("'%+ .0d'\n", 0);
+    TEST_PRINTF("'% +.0d'\n", 0);
+    printf("\n");
+    
+    printf("*** 13. EDGE CASE: MIXED PRECISION AND FLAGS ***\n");
+    TEST_PRINTF("'%+ 10.0d'\n", 0);      // Zero with precision 0
+    TEST_PRINTF("'%-+ 10.0d'\n", 0);     // Zero with precision 0, left aligned
+    TEST_PRINTF("'%+ 10.0u'\n", 0u);     // Zero unsigned with precision 0
+    TEST_PRINTF("'%#10.0x'\n", 0u);      // Zero hex with precision 0 and hash
+    TEST_PRINTF("'%#-10.0x'\n", 0u);     // Zero hex with precision 0, hash, left
+    printf("\n");
+    
+    printf("*** 14. DUPLICATE FLAGS ***\n");
+    TEST_PRINTF("'%++d'\n", num);
+    TEST_PRINTF("'%  d'\n", num);
+    TEST_PRINTF("'%--10d'\n", num);
+    TEST_PRINTF("'%00010d'\n", num);
+    TEST_PRINTF("'%##x'\n", unum);
+    TEST_PRINTF("'%++  --00##10d'\n", num);
+    printf("\n");
+}
+
 int main(void)
 {   
-    int num = 42;
-    char str[] = "Hello";
-    int *int_ptr = &num;
-    int *heap_ptr = malloc(sizeof(int));
-    *heap_ptr = 123;
+    // int num = 42;
+    // char str[] = "Hello";
+    // int *int_ptr = &num;
+    // int *heap_ptr = malloc(sizeof(int));
+    // *heap_ptr = 123;
     
+    // test_u_specifier();
+    // test_x_specifier();
+    // test_X_specifier();
+    // test_mixed_formats();
+
+    test_conflicting_flags();
     
-    test_p_specifier();
-    test_null_pointer();
+    // test_p_specifier();
+    // test_null_pointer();
     // TEST_PRINTF("Zero + Left: '%-020p'\n", int_ptr);
     // TEST_PRINTF("All flags: '%+-0 #20p'\n", int_ptr);
     // TEST_PRINTF("All flags left: '%-+0 #20p'\n", int_ptr);
