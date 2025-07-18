@@ -6,27 +6,13 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:26 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 17:35:41 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/18 19:01:12 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printer.h"
 #include "libft.h"
 #include "utilits.h"
-
-static int	fill_whitespace(int num, char char_to_fill, int fd)
-{
-	int	i;
-
-	i = 0;
-	while (i < num)
-	{
-		if (ft_putchar_fd(char_to_fill, fd) == -1)
-			return (-1);
-		i++;
-	}
-	return (ft_max(num, 0));
-}
 
 static int	print_char(va_list ap, t_format *cur, int fd)
 {
@@ -39,12 +25,12 @@ static int	print_char(va_list ap, t_format *cur, int fd)
 	{
 		if (ft_putchar_fd(c, fd) == -1)
 			return (-1);
-		if (fill_whitespace(cur->width - 1, ' ', fd) == -1)
+		if (ft_fillspace(cur->width - 1, ' ', fd) == -1)
 			return (-1);
 	}
 	else
 	{
-		if (fill_whitespace(cur->width - 1, ' ', fd) == -1)
+		if (ft_fillspace(cur->width - 1, ' ', fd) == -1)
 			return (-1);
 		if (ft_putchar_fd(c, fd) == -1)
 			return (-1);
@@ -52,7 +38,6 @@ static int	print_char(va_list ap, t_format *cur, int fd)
 	return (cur->width);
 }
 
-// TODO: Check on dot flag
 static int	ft_print_percent(t_format *cur, int fd)
 {
 	if (!(cur->flags & FLAG_MINUS))

@@ -6,11 +6,10 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 18:13:37 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 18:15:26 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/18 18:42:20 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_vfprintf_fd.h"
 #include "ft_printer.h"
 #include "ft_parcer.h"
 #include "libft.h"

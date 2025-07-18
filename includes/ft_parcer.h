@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 11:08:38 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 15:31:41 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/18 16:02:14 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,10 @@
 # include <stdarg.h>
 # include <stddef.h>
 
+/**
+ * @brief  Data type enum, that contains all possible
+ *     data types for formating output string.
+ */
 typedef enum e_data
 {
 	NONE,
@@ -56,8 +60,8 @@ typedef enum e_flags
  */
 typedef struct s_format
 {
-	t_datatype		type;
 	char			format;
+	t_datatype		type;
 	int				precision;
 	int				width;
 	unsigned int	flags;
