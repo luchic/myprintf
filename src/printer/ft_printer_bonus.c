@@ -6,26 +6,14 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:26 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/16 16:56:04 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/18 11:36:27 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "ft_printer.h"
+#include "libft.h"
 #include "utilits.h"
 #include <unistd.h>
-
-/*
-• %c Prints a single character.
-• %s Prints a string (as defined by the common C convention).
-• %p The void * pointer argument has to be printed in hexadecimal format.
-• %d Prints a decimal (base 10) number.
-• %i Prints an integer in base 10.
-• %u Prints an unsigned decimal (base 10) number.
-• %x Prints a number in hexadecimal (base 16) lowercase format.
-• %X Prints a number in hexadecimal (base 16) uppercase format.
-• %% Prints a percent sign.
-*/
 
 static int	fill_whitespace(int num, char char_to_fill, int fd)
 {
@@ -65,160 +53,20 @@ static int	print_char(va_list ap, t_format *cur, int fd)
 	return (cur->width);
 }
 
-static int	print_long_hex(unsigned long hum, int fd, int is_upper)
-{
-	if (is_upper)
-		return (ft_putulnbr_base_fd(hum, "0123456789ABCDEF", fd));
-	else
-		return (ft_putulnbr_base_fd(hum, "0123456789abcdef", fd));
-}
-
-static int	print_ptr(void *ptr, int fd)
-{
-	int	res;
-
-	res = 0;
-	if (ft_putstr_fd("0x", 1) == -1)
-		return (-1);
-	res += 2;
-	return (print_long_hex((unsigned long)ptr, fd, 0) + res);
-}
-
-static int	get_len_num_base(unsigned long num, int base)
-{
-	int	res;
-
-	res = 0;
-	if (base <= 1)
-		return (0);
-	if (num == 0)
-		return (1);
-	while (num > 0)
-	{
-		num /= base;
-		res++;
-	}
-	return (res);
-}
-
-// static int	get_neglennum_base(long num, int base)
-// {
-// 	int	res;
-
-// 	res = 0;
-// 	if (base <= 1)
-// 		return (0);
-// 	if (num == 0)
-// 		return (1);
-// 	if (num < 0)
-// 	{
-// 		res++;
-// 		num *= -1;
-// 	}
-// 	while (num > 0)
-// 	{
-// 		num /= base;
-// 		res++;
-// 	}
-// 	return (res);
-// }
-
-static int	print_ptr_width(void *ptr, t_format *cur, int fd)
-{
-	int	len_p;
-
-	len_p = get_len_num_base((unsigned long)ptr, 16) + 2;
-	if (cur->flags & FLAG_MINUS)
-	{
-		if (print_ptr(ptr, fd) == -1)
-			return (-1);
-		if (fill_whitespace(cur->width - len_p, ' ', fd) == -1)
-			return (-1);
-	}
-	else
-	{
-		if (fill_whitespace(cur->width - len_p, ' ', fd) == -1)
-			return (-1);
-		if (print_ptr(ptr, fd) == -1)
-			return (-1);
-	}
-	return (ft_max(len_p, cur->width));
-}
-
-static int	ft_print_ptr(va_list ap, t_format *cur, int fd)
-{
-	void	*ptr;
-
-	ptr = va_arg(ap, void *);
-	if (!ptr)
-	{
-		if (cur->flags & FLAG_MINUS)
-		{
-			if (ft_putstr_fd("0x0", fd) == -1)
-				return (-1);
-			if (fill_whitespace(cur->width - 3, ' ', fd) == -1)
-				return (-1);
-		}
-		else
-		{
-			if (fill_whitespace(cur->width - 3, ' ', fd) == -1)
-				return (-1);
-			if (ft_putstr_fd("0x0", fd) == -1)
-				return (-1);
-		}
-		return (ft_max(3, cur->width));
-	}
-	return (print_ptr_width(ptr, cur, fd));
-}
-
-// static int	print_hex_ptr(unsigned long num, t_format *cur, int fd)
-// {
-// 	int		adder;
-// 	int		res;
-// 	char	*prefix;
-
-// 	adder = 0;
-// 	if (cur->flags & FLAG_HASH && num)
-// 	{
-// 		if (cur->format == 'x')
-// 			prefix = "0x";
-// 		else
-// 			prefix = "0X";
-// 		if (ft_putstr_fd(prefix, fd) == -1)
-// 			return (-1);
-// 		adder = 2;
-// 	}
-// 	if (cur->format == 'x')
-// 	{
-// 		res = print_long_hex((unsigned long)num, fd, 0);
-// 		if (res == -1)
-// 			return (-1);
-// 		return (res + adder);
-// 	}
-// 	else if (cur->format == 'X')
-// 	{
-// 		res = print_long_hex((unsigned long)num, fd, 1);
-// 		if (res == -1)
-// 			return (-1);
-// 		return (res + adder);
-// 	}
-// 	return (-1);
-// }
-
 // TODO: Check on dot flag
 static int	ft_print_percent(t_format *cur, int fd)
 {
-	if(!(cur->flags & FLAG_MINUS))
+	if (!(cur->flags & FLAG_MINUS))
 	{
-		if(ft_fillspace(cur->width - 1, ' ', fd ) == -1)
+		if (ft_fillspace(cur->width - 1, ' ', fd) == -1)
 			return (-1);
 	}
-	if(ft_putchar_fd('%', fd) == -1)
+	if (ft_putchar_fd('%', fd) == -1)
 		return (-1);
-	if(cur->flags & FLAG_MINUS)
-		if(ft_fillspace(cur->width - 1, ' ', fd ) == -1)
+	if (cur->flags & FLAG_MINUS)
+		if (ft_fillspace(cur->width - 1, ' ', fd) == -1)
 			return (-1);
-	return(ft_max(cur->width, 1));
+	return (ft_max(cur->width, 1));
 }
 
 /**
@@ -232,10 +80,6 @@ static int	ft_print_percent(t_format *cur, int fd)
 • %X Prints a number in hexadecimal (base 16) uppercase format.
 • %% Prints a percent sign.
 */
-// static int	print_wrong_format(t_format *cur, int fd)
-// {
-// 	return (0);
-// }
 
 static int	print_format(t_format *cur, va_list ap, int fd)
 {
@@ -258,5 +102,5 @@ int	ft_print_format(t_format *cur, va_list ap, int fd)
 {
 	if (!cur || !ap)
 		return (-1);
-	return (print_format(cur, ap, fd)); // Placeholder return value
+	return (print_format(cur, ap, fd));
 }
