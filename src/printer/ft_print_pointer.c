@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 10:32:28 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 17:35:22 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/18 19:39:01 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ static int	print_ptr_zero(void *ptr, t_format *cur, int fd)
 	int	len_p;
 	int	add;
 
-	len_p = ft_getsize_unsigend((unsigned long)ptr, 16);
+	len_p = ft_getsize_unsigned((unsigned long)ptr, 16);
 	add = 0;
 	if (cur->flags & (FLAG_PLUS | FLAG_SPACE))
 		add = 1;

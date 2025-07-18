@@ -6,11 +6,12 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 15:44:21 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 19:02:21 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/18 19:39:24 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include "ft_parcer.h"
 
 int	ft_fillspace(int size, char char_to_fill, int fd)
 {
@@ -26,7 +27,7 @@ int	ft_fillspace(int size, char char_to_fill, int fd)
 	return (ft_max(size, 0));
 }
 
-int	ft_getsize_unsigend(unsigned long num, int base)
+int	ft_getsize_unsigned(unsigned long num, int base)
 {
 	int	res;
 
@@ -43,7 +44,7 @@ int	ft_getsize_unsigend(unsigned long num, int base)
 	return (res);
 }
 
-int	ft_getsize_sigend(long num, int base)
+int	ft_getsize_signed(long num, int base)
 {
 	unsigned long	unum;
 
@@ -51,12 +52,12 @@ int	ft_getsize_sigend(long num, int base)
 	if (num < 0)
 	{
 		unum = (unsigned long)(-(num + 1) + 1);
-		return (ft_getsize_unsigend(unum, base) + 1);
+		return (ft_getsize_unsigned(unum, base) + 1);
 	}
-	return (ft_getsize_unsigend(unum, base));
+	return (ft_getsize_unsigned(unum, base));
 }
 
-unsigned int	ft_unsigend(int num)
+unsigned int	ft_unsigned(int num)
 {
 	if (num >= 0)
 		return ((unsigned int)num);
@@ -66,7 +67,7 @@ unsigned int	ft_unsigend(int num)
 int	ft_getsize_numformat(unsigned int unum, t_format *cur)
 {
 	if (cur->format == 'x' || cur->format == 'X')
-		return (ft_getsize_unsigend(unum, 16));
+		return (ft_getsize_unsigned(unum, 16));
 	else
-		return (ft_getsize_unsigend(unum, 10));
+		return (ft_getsize_unsigned(unum, 10));
 }

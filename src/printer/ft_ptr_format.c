@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_ptr_tools.c                                     :+:      :+:    :+:   */
+/*   ft_ptr_format.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 17:04:48 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 17:58:58 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/18 19:39:01 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ int	ft_size_ptr(void *ptr, t_format *cur)
 	fl = cur->flags;
 	if (!(fl & FLAG_MINUS) && (fl & (FLAG_PLUS | FLAG_SPACE)))
 		size++;
-	nsize = ft_getsize_unsigend((unsigned long)ptr, 16);
+	nsize = ft_getsize_unsigned((unsigned long)ptr, 16);
 	size += ft_max(nsize, cur->precision) + 2;
 	return (size);
 }
@@ -52,7 +52,7 @@ int	ft_size_ptr(void *ptr, t_format *cur)
 	int	nsize;
 
 	size = 0;
-	nsize = ft_getsize_unsigend((unsigned long)ptr, 16);
+	nsize = ft_getsize_unsigned((unsigned long)ptr, 16);
 	size += (ft_max(nsize, cur->precision) + 2);
 	return (size);
 }

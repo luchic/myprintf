@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:28:45 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 16:37:07 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/18 19:39:24 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,8 @@ static int	ft_print_zero_flag(int num, t_format *cur, int fd)
 	int				dopp;
 	unsigned int	unum;
 
-	unum = ft_unsigend(num);
-	nsize = ft_getsize_unsigend(unum, 10);
+	unum = ft_unsigned(num);
+	nsize = ft_getsize_unsigned(unum, 10);
 	dopp = 0;
 	if (num < 0 || cur->flags & (FLAG_PLUS | FLAG_SPACE))
 		dopp = 1;
@@ -48,8 +48,8 @@ static int	ft_print_zero(int num, t_format *cur, int fd)
 	int				res;
 	unsigned int	unum;
 
-	unum = ft_unsigend(num);
-	nsize = ft_getsize_unsigend(unum, 10);
+	unum = ft_unsigned(num);
+	nsize = ft_getsize_unsigned(unum, 10);
 	if (cur->flags & (FLAG_DOT))
 	{
 		if (ft_fillspace(cur->precision - nsize, '0', fd) == -1)
@@ -96,7 +96,7 @@ static int	ft_size_output(int num, t_format *cur)
 	int	nsize;
 
 	size = 0;
-	nsize = ft_getsize_sigend((long)num, 10);
+	nsize = ft_getsize_signed((long)num, 10);
 	if (cur->flags & (FLAG_PLUS | FLAG_SPACE) && num >= 0)
 		size++;
 	if (cur->flags & FLAG_DOT && num < 0 && nsize <= cur->precision)
