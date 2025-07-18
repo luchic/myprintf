@@ -16,11 +16,10 @@ OBJ_PARCER = 	$(SRC_PARCER:.c=.o)
 
 ## Printer
 SRC_PRINTER = 	$(PRINTER)/ft_printer.c \
-				$(PRINTER)/integer_format.c \
-				$(PRINTER)/string_format.c \
-				$(PRINTER)/uinteger_format.c \
-				$(PRINTER)/pointer_format.c 
-
+				$(PRINTER)/ft_print_integer.c \
+				$(PRINTER)/ft_print_pointer.c \
+				$(PRINTER)/ft_print_string.c \
+				$(PRINTER)/ft_print_uinteger.c
 OBJ_PRINTER = 	$(SRC_PRINTER:.c=.o)
 
 ## Tools
