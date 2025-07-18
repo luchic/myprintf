@@ -11,7 +11,7 @@ TOOLS = 		$(SRC)/tools
 # Src files
 
 ## Parcer
-SRC_PARCER = 	$(PARCER)/ft_parcer_bonus.c
+SRC_PARCER = 	$(PARCER)/ft_parcer.c
 OBJ_PARCER = 	$(SRC_PARCER:.c=.o)
 
 ## Printer
@@ -25,11 +25,14 @@ OBJ_PRINTER = 	$(SRC_PRINTER:.c=.o)
 ## Tools
 SRC_TOOLS = 	$(TOOLS)/ft_utilits.c \
 				$(TOOLS)/ft_flag_tools.c \
-				$(TOOLS)/ft_flag_setuper.c
+				$(TOOLS)/ft_flag_setuper.c \
+				$(TOOLS)/ft_ptr_checker.c \
+				$(TOOLS)/ft_ptr_tools.c
 OBJ_TOOLS = 	$(SRC_TOOLS:.c=.o)
 
 ## ft_printf.c
-SRC_PRINTF =	$(SRC)/ft_printf.c
+SRC_PRINTF =	ft_printf.c \
+				$(SRC)/ft_vfprintf_fd.c
 OBJ_PRINTF =	$(SRC_PRINTF:.c=.o)
 
 
