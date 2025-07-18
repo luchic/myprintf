@@ -18,7 +18,8 @@ OBJ_PARCER = 	$(SRC_PARCER:.c=.o)
 SRC_PRINTER = 	$(PRINTER)/ft_printer_bonus.c \
 				$(PRINTER)/integer_format.c \
 				$(PRINTER)/string_format.c \
-				$(PRINTER)/uinteger_format.c
+				$(PRINTER)/uinteger_format.c \
+				$(PRINTER)/pointer_format.c 
 
 OBJ_PRINTER = 	$(SRC_PRINTER:.c=.o)
 
@@ -59,11 +60,9 @@ $(NAME) : $(OBJ_PRINTF) $(OBJ_PARCER) $(OBJ_PRINTER) $(OBJ_TOOLS) $(LIBFT)
 
 $(FT) :
 	make -C $(DLIBFT) bonus
-	make -C $(DLIBFT) clean
 
 $(LIBFT) :
 	make -C $(DLIBFT) bonus
-	make -C $(DLIBFT) clean
 	mv ./$(LIBFT) $(NAME)
 
 re : fclean all
