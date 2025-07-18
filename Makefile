@@ -15,7 +15,7 @@ SRC_PARCER = 	$(PARCER)/ft_parcer_bonus.c
 OBJ_PARCER = 	$(SRC_PARCER:.c=.o)
 
 ## Printer
-SRC_PRINTER = 	$(PRINTER)/ft_printer_bonus.c \
+SRC_PRINTER = 	$(PRINTER)/ft_printer.c \
 				$(PRINTER)/integer_format.c \
 				$(PRINTER)/string_format.c \
 				$(PRINTER)/uinteger_format.c \
