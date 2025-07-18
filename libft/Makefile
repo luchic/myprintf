@@ -6,7 +6,7 @@
 #    By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/07 13:35:53 by nluchini          #+#    #+#              #
-#    Updated: 2025/07/16 16:21:59 by nluchini         ###   ########.fr        #
+#    Updated: 2025/07/18 18:41:02 by nluchini         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -78,8 +78,7 @@ HEADER = ../includes
 CFLAGS = -Wall -Wextra -Werror
 CC = cc
 
-all : $(OBJ_FIlES)
-	ar rcs $(NAME) $(OBJ_FIlES)
+all : $(NAME)
 
 $(NAME) : $(OBJ_FIlES)
 	ar rcs $(NAME) $(OBJ_FIlES)
