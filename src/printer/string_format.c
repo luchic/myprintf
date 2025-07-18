@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 20:31:55 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/16 17:48:59 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/17 14:16:41 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,19 @@ int	print_string_in_prec(t_format *cur, char *str, int fd)
 	return (ft_max(str_len, cur->width));
 }
 
+# if defined (__linux__)
+int	print_str(va_list ap, t_format *cur, int fd)
+{
+	char	*str;
+
+	str = va_arg(ap, char *);
+	if (!str && cur->flags & FLAG_DOT && cur->precision < 6 )
+		str = "";
+	else if (!str)
+		str = "(null)";
+	return (print_string_in_prec(cur, str, fd));
+}
+# elif defined (__APPLE__)
 int	print_str(va_list ap, t_format *cur, int fd)
 {
 	char	*str;
@@ -50,3 +63,4 @@ int	print_str(va_list ap, t_format *cur, int fd)
 		str = "(null)";
 	return (print_string_in_prec(cur, str, fd));
 }
+# endif
