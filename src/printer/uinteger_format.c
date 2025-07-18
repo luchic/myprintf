@@ -6,21 +6,13 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 15:27:36 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/16 15:49:15 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/18 15:21:06 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "ft_parcer.h"
+#include "libft.h"
 #include "utilits.h"
-
-static int	get_getsize_numformat(unsigned int unum, t_format *cur)
-{
-	if (cur->format == 'x' || cur->format == 'X')
-		return (ft_getsize_unsigend(unum, 16));
-	else
-		return (ft_getsize_unsigend(unum, 10));
-}
 
 static int	ft_putunsigend(unsigned int unum, t_format *cur, int fd)
 {
@@ -37,7 +29,7 @@ static int	ft_print_uzero(unsigned int unum, t_format *cur, int fd)
 	int	nsize;
 	int	res;
 
-	nsize = get_getsize_numformat(unum, cur);
+	nsize = ft_getsize_numformat(unum, cur);
 	if (cur->flags & (FLAG_DOT))
 	{
 		if (ft_fillspace(cur->precision - nsize, '0', fd) == -1)
@@ -87,7 +79,7 @@ static int	ft_uszie_output(unsigned int unum, t_format *cur)
 	int	nsize;
 
 	size = 0;
-	nsize = get_getsize_numformat(unum, cur);
+	nsize = ft_getsize_numformat(unum, cur);
 	if ((cur->format == 'x' || cur->format == 'X') && cur->flags & FLAG_HASH
 		&& unum != 0)
 		size += 2;
