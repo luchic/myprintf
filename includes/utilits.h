@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 15:43:36 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 15:54:17 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/18 17:32:23 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,4 +56,53 @@ int				ft_istype(char c);
  */
 int				ft_isallowed_char(char c);
 
+// ======== ft_flag_setuper.c ========
+/**
+ * @brief  Set the current format to NONE.
+ * @note   This function sets the t_format structure to a state
+ *         where no specific format is defined. It resets the type,
+ *         width, and flags to their default values.
+ * @param  cur: Current format structure to be set.
+ * @retval  Returns the size of the format set, which is always 1 for NONE.
+ */
+size_t			ft_set_none(t_format *cur);
+
+/**
+ * @brief  Reset the current format structure.
+ * @note   This function resets the t_format structure to its initial state,
+ *         clearing all flags, format type, width, and precision.
+ * @param  cur: Current format structure to be reset.
+ */
+void			ft_reset(t_format *cur);
+
+/**
+ * @brief  Check and adjust the current format structure.
+ * @note   This function checks the flags and type of the t_format structure
+ *         and adjusts them according to specific rules, such as removing
+ *         conflicting flags.
+ * @param  cur: Current format structure to be checked.
+ */
+void			ft_check_format(t_format *cur);
+
+/**
+ * @brief  Set the type of the current format structure.
+ * @note   This function sets the type and format character in the t_format
+ *         structure based on the provided character. It also calls check_format
+ *         to ensure the format is valid.
+ * @param  c: Character representing the type to be set.
+ * @param  cur: Current format structure to be updated.
+ */
+void			ft_set_type(char c, t_format *cur);
+
+// ======== ft_ptr_tools.c ========
+
+int				ft_size_ptr(void *ptr, t_format *cur);
+
+int				ft_print_nullptr(void *ptr, int fd);
+
+int				ft_puthex_fd(unsigned long num, int fd);
+
+// ======== ft_ptr_check.c ========
+
+void			ft_null_check(void *ptr, t_format *cur);
 #endif
