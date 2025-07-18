@@ -6,21 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:22 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/16 19:34:05 by nluchini         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-#include "ft_parcer.h"
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_parcer.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/10 11:26:27 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/11 20:51:32 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/18 11:10:02 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,6 +119,26 @@ static int ft_is_allowedch(char c)
 	return (0);
 }
 
+# if defined (__linux__)
+static void	check_format(t_format *cur)
+{	
+	int fl;
+	int tp;
+
+	fl = cur->flags;
+	tp = cur->type;
+	if (cur->format == '%')
+	{
+		cur->flags = 0;
+		cur->width = 0;
+		cur->precision = 0; 
+	}
+	if(tp == INT && (fl & (FLAG_MINUS | FLAG_ZERO)) == (FLAG_MINUS | FLAG_ZERO))
+		cur->flags &= (~FLAG_ZERO);
+	else if(tp == UINT && (fl & (FLAG_MINUS | FLAG_ZERO)) == (FLAG_MINUS | FLAG_ZERO))
+		cur->flags &= (~FLAG_ZERO);
+}
+# elif defined (__APPLE__)
 static void	check_format(t_format *cur)
 {	
 	int fl;
@@ -142,9 +148,12 @@ static void	check_format(t_format *cur)
 	tp = cur->type;
 	if(tp == INT && (fl & (FLAG_MINUS | FLAG_ZERO)) == (FLAG_MINUS | FLAG_ZERO))
 		cur->flags &= (~FLAG_ZERO);
-	if(tp == UINT && (fl & (FLAG_MINUS | FLAG_ZERO)) == (FLAG_MINUS | FLAG_ZERO))
+	else if(tp == UINT && (fl & (FLAG_MINUS | FLAG_ZERO)) == (FLAG_MINUS | FLAG_ZERO))
 		cur->flags &= (~FLAG_ZERO);
+	else if(tp == PTR)
+		cur->flags &= ~(FLAG_SPACE | FLAG_PLUS);
 }
+# endif
 
 static void set_type(char c, t_format *cur)
 {
