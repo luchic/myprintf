@@ -24,7 +24,9 @@ SRC_PRINTER = 	$(PRINTER)/ft_printer_bonus.c \
 OBJ_PRINTER = 	$(SRC_PRINTER:.c=.o)
 
 ## Tools
-SRC_TOOLS = 	$(TOOLS)/utilits.c
+SRC_TOOLS = 	$(TOOLS)/ft_utilits.c \
+				$(TOOLS)/ft_flag_tools.c \
+				$(TOOLS)/ft_flag_setuper.c
 OBJ_TOOLS = 	$(SRC_TOOLS:.c=.o)
 
 ## ft_printf.c
