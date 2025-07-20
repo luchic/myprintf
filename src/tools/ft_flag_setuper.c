@@ -6,12 +6,12 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 15:58:27 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:26:20 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 11:31:28 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_flag_setuper.h"
-#include "ft_utils.h
+#include "ft_utils.h"
 
 size_t	ft_set_none(t_format *cur)
 {

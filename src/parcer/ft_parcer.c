@@ -6,14 +6,14 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:22 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:26:20 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 11:32:15 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_flag_setuper.h"
 #include "ft_parcer.h"
 #include "libft.h"
-#include "ft_utils.h
+#include "ft_utils.h"
 
 static size_t	skip_digit(const char *format, t_format *cur)
 {
