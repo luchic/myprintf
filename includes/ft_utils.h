@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utilits.h                                          :+:      :+:    :+:   */
+/*   ft_utils.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 15:43:36 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 19:39:24 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 11:25:30 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef UTILITS_H
-# define UTILITS_H
+#ifndef FT_UTILS_H
+# define FT_UTILS_H
 
 // ======== utilits.c ========
 int				ft_fillspace(int size, char char_to_fill, int fd);

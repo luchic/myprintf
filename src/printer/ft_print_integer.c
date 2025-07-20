@@ -6,13 +6,13 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:28:45 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 19:39:24 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 11:26:20 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include "ft_parcer.h"
-#include "utilits.h"
+#include "ft_utils.h
 
 /*
 • %c Prints a single character.

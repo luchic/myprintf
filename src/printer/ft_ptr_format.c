@@ -6,14 +6,14 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 17:04:48 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 19:39:01 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 11:26:20 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_parcer.h"
 #include "ft_printer.h"
 #include "libft.h"
-#include "utilits.h"
+#include "ft_utils.h
 
 int	ft_puthex_fd(unsigned long num, int fd)
 {

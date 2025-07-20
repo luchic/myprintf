@@ -6,13 +6,13 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:26 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 19:01:12 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 11:26:20 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printer.h"
 #include "libft.h"
-#include "utilits.h"
+#include "ft_utils.h
 
 static int	print_char(va_list ap, t_format *cur, int fd)
 {
