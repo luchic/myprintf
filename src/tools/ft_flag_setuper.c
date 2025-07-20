@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 15:58:27 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:38:59 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 11:56:29 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	ft_reset(t_format *cur)
 }
 #if defined(__linux__)
 
-void	ft_check_format(t_format *cur)
+void	ft_validate_format(t_format *cur)
 {
 	int	fl;
 	int	tp;
@@ -52,7 +52,7 @@ void	ft_check_format(t_format *cur)
 }
 #elif defined(__APPLE__)
 
-void	ft_check_format(t_format *cur)
+void	ft_validate_format(t_format *cur)
 {
 	int	fl;
 	int	tp;
@@ -72,7 +72,7 @@ void	ft_check_format(t_format *cur)
 
 void	ft_set_type(char c, t_format *cur)
 {
-	cur->type = ft_getdataype(c);
+	cur->type = ft_get_datatype(c);
 	cur->format = c;
-	ft_check_format(cur);
+	ft_validate_format(cur);
 }

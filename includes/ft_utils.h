@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 15:43:36 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:37:49 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 11:56:29 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,14 +29,14 @@ int				ft_getsize_numformat(unsigned int unum, t_format *cur);
  * @param  c: Current character from the format string.
  * @retval Return the data type as an integer.
  */
-int				ft_getdataype(char c);
+int				ft_get_datatype(char c);
 
 /**
  * @brief  Returns the flag for the given character.
  * @param  c: Current character from the format string.
  * @retval Return the flag as an integer.
  */
-int				ft_getflag(char c);
+int				ft_get_flag(char c);
 
 /**
  * @brief  Checks if the character is a valid flag.
@@ -57,7 +57,7 @@ int				ft_istype(char c);
  * @param  c: Character to check.
  * @retval 0 if not allowed, 1 if it is allowed.
  */
-int				ft_isallowed_char(char c);
+int				ft_is_valid_char(char c);
 
 // ======== ft_flag_setuper.c ========
 /**
@@ -85,7 +85,7 @@ void			ft_reset(t_format *cur);
  *         conflicting flags.
  * @param  cur: Current format structure to be checked.
  */
-void			ft_check_format(t_format *cur);
+void			ft_validate_format(t_format *cur);
 
 /**
  * @brief  Set the type of the current format structure.
@@ -135,7 +135,7 @@ void			ft_reset(t_format *cur);
  *         conflicting flags.
  * @param  cur: Current format structure to be checked.
  */
-void			ft_check_format(t_format *cur);
+void			ft_validate_format(t_format *cur);
 
 /**
  * @brief  Set the type of the current format structure.

@@ -6,14 +6,14 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 15:45:40 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:33:38 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 11:56:07 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_defs.h"
 #include "libft.h"
 
-int	ft_getdataype(char c)
+int	ft_get_datatype(char c)
 {
 	if (c == 'c')
 		return (CHAR);
@@ -32,7 +32,7 @@ int	ft_getdataype(char c)
 	return (NONE);
 }
 
-int	ft_getflag(char c)
+int	ft_get_flag(char c)
 {
 	if (c == '-')
 		return (FLAG_MINUS);
@@ -61,7 +61,7 @@ int	ft_istype(char c)
 		|| c == 'x' || c == 'X' || c == '%');
 }
 
-int	ft_isallowed_char(char c)
+int	ft_is_valid_char(char c)
 {
 	if (ft_isflag(c))
 		return (1);
