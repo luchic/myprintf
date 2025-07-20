@@ -6,12 +6,11 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 17:13:28 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:31:35 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 11:33:23 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_parcer.h"
-#include "ft_printer.h"
+#include "ft_defs.h"
 #include "ft_utils.h"
 
 #if defined(__linux__)

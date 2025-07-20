@@ -6,14 +6,13 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:28:45 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:32:11 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 11:44:27 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include "ft_parcer.h"
 #include "ft_utils.h"
-
+#include <stdarg.h>
 /*
 • %c Prints a single character.
 • %s Prints a string (as defined by the common C convention).
