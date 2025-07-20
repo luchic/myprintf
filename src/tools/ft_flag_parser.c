@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 15:45:40 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 20:04:57 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 20:44:55 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ int	ft_get_datatype(char c)
 
 int	ft_get_flag(const char *format)
 {
-	char c;
+	char	c;
 
 	c = *format;
 	if (c == '-')
@@ -68,7 +68,7 @@ int	ft_is_valid_char(char c)
 {
 	if (ft_isflag(c))
 		return (1);
-	else if(c == '*')
+	else if (c == '*')
 		return (1);
 	else if (ft_istype(c))
 		return (1);

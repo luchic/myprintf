@@ -6,13 +6,13 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 20:31:55 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 20:29:32 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 20:43:57 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdarg.h>
-#include "libft.h"
 #include "ft_utils.h"
+#include "libft.h"
+#include <stdarg.h>
 
 static int	ft_get_str_len(t_format *cur, char *str)
 {
@@ -27,18 +27,18 @@ static int	ft_get_str_len(t_format *cur, char *str)
 
 static int	ft_fill_if_zero(t_format *cur, char *str, int fd)
 {
-	int str_len;
-	int to_fill;
+	int	str_len;
+	int	to_fill;
 
 	str_len = ft_get_str_len(cur, str);
-	if(cur->flags & FLAG_ZERO)
+	if (cur->flags & FLAG_ZERO)
 		to_fill = ft_max(cur->width, str_len);
 	else
 		to_fill = str_len;
-
 	if (ft_fillspace(cur->width - to_fill, ' ', fd) == -1)
 		return (-1);
-	if (cur->flags & FLAG_ZERO && ft_fillspace(to_fill - str_len, '0', fd) == -1)
+	if (cur->flags & FLAG_ZERO && ft_fillspace(to_fill - str_len, '0', fd)
+		== -1)
 		return (-1);
 	if (ft_putnstr_fd(str, str_len, fd) == -1)
 		return (-1);

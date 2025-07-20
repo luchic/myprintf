@@ -6,18 +6,20 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 15:43:36 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 20:05:40 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 20:53:39 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_UTILS_H
 # define FT_UTILS_H
 
-# include <stddef.h>
 # include "ft_defs.h"
+# include <stddef.h>
+# include <stdarg.h>
 
 // ======== ft_format_utils.c ========
 int				ft_fillspace(int size, char char_to_fill, int fd);
+void			ft_asterisk_handler(t_format *cur, va_list ap);
 
 // ======== ft_number_utils.c ========
 int				ft_getsize_unsigned(unsigned long num, int base);
