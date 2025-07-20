@@ -6,12 +6,12 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 18:13:37 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 18:42:20 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 12:19:31 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printer.h"
-#include "ft_parcer.h"
+#include "ft_parser.h"
 #include "libft.h"
 
 int	ft_vfprintf_fd(va_list ap, const char *format, int fd)
@@ -31,7 +31,7 @@ int	ft_vfprintf_fd(va_list ap, const char *format, int fd)
 			format++;
 			continue ;
 		}
-		format += ft_parcer(format, &cur);
+		format += ft_parse(format, &cur);
 		tmp = ft_print_format(&cur, ap, fd);
 		if (tmp == -1)
 			return (-1);

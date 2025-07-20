@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:22 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 12:16:20 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 12:18:50 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static size_t	skip_digit(const char *format, t_format *cur)
 	return (i);
 }
 
-static size_t	bonus_parser(const char *format, t_format *cur)
+static size_t	parse(const char *format, t_format *cur)
 {
 	size_t	i;
 	char	c;
@@ -59,7 +59,7 @@ static size_t	bonus_parser(const char *format, t_format *cur)
 	return (i);
 }
 
-size_t	ft_parcer(const char *format, t_format *cur)
+size_t	ft_parse(const char *format, t_format *cur)
 {
-	return (bonus_parser(format, cur));
+	return (parse(format, cur));
 }
