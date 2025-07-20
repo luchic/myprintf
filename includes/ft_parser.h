@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_parcer.h                                        :+:      :+:    :+:   */
+/*   ft_parser.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 11:08:38 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:30:27 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 12:17:09 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef FT_PARCER_H
-# define FT_PARCER_H
+#ifndef FT_PARSER_H
+# define FT_PARSER_H
 
 # include <stdarg.h>
 # include <stddef.h>

@@ -4,7 +4,7 @@ NAME = libftprintf.a
 # folder with src code
 SRC = src
 
-PARCER = 		$(SRC)/parcer
+PARSER = 		$(SRC)/parser
 PRINTER = 		$(SRC)/printer
 TOOLS = 		$(SRC)/tools
 CORE = 			$(SRC)/core
@@ -16,9 +16,9 @@ SRC_CORE = 	$(CORE)/ft_vfprintf_fd.c \
 			$(CORE)/ft_printf.c
 OBJ_CORE = 	$(SRC_CORE:.c=.o)
 
-## Parcer
-SRC_PARCER = 	$(PARCER)/ft_parcer.c
-OBJ_PARCER = 	$(SRC_PARCER:.c=.o)
+## Parser
+SRC_PARSER = 	$(PARSER)/ft_parser.c
+OBJ_PARSER = 	$(SRC_PARSER:.c=.o)
 
 ## Printer
 SRC_PRINTER = 	$(PRINTER)/ft_printer.c \
@@ -39,13 +39,13 @@ OBJ_TOOLS = 	$(SRC_TOOLS:.c=.o)
 
 ## All Src files
 SRC_FILES = $(SRC_CORE)
-SRC_FILES += $(SRC_PARCER)
+SRC_FILES += $(SRC_PARSER)
 SRC_FILES += $(SRC_PRINTER)
 SRC_FILES += $(SRC_TOOLS)
 
 ## All Object files
 OBJ_FILES = $(OBJ_CORE)
-OBJ_FILES += $(OBJ_PARCER)
+OBJ_FILES += $(OBJ_PARSER)
 OBJ_FILES += $(OBJ_PRINTER)
 OBJ_FILES += $(OBJ_TOOLS)
 
