@@ -1,31 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_utils.c                                         :+:      :+:    :+:   */
+/*   ft_number_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/15 15:44:21 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:33:06 by nluchini         ###   ########.fr       */
+/*   Created: 2025/07/20 11:58:26 by nluchini          #+#    #+#             */
+/*   Updated: 2025/07/20 11:59:13 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "ft_defs.h"
-
-int	ft_fillspace(int size, char char_to_fill, int fd)
-{
-	int	i;
-
-	i = 0;
-	while (i < size)
-	{
-		if (ft_putchar_fd(char_to_fill, fd) == -1)
-			return (-1);
-		i++;
-	}
-	return (ft_max(size, 0));
-}
 
 int	ft_getsize_unsigned(unsigned long num, int base)
 {
