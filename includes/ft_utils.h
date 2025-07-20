@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 15:43:36 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 12:38:08 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 20:05:40 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int				ft_getsize_numformat(unsigned int unum, t_format *cur);
 
 // ======== ft_flag_parser.c ========
 int				ft_get_datatype(char c);
-int				ft_get_flag(char c);
+int				ft_get_flag(const char *format);
 int				ft_isflag(char c);
 int				ft_istype(char c);
 int				ft_is_valid_char(char c);

@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 15:58:27 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 13:38:52 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 20:34:51 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,8 @@ void	ft_validate_format(t_format *cur)
 	else if (tp == UINT
 		&& (fl & (FLAG_MINUS | FLAG_ZERO)) == (FLAG_MINUS | FLAG_ZERO))
 		cur->flags &= (~FLAG_ZERO);
+	else if (tp == STR)
+		cur->flags &= ~(FLAG_ZERO);
 }
 #elif defined(__APPLE__)
 

@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:22 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 13:37:56 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 20:05:26 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ static size_t	parse(const char *format, t_format *cur)
 		if (ft_istype(c))
 			return (ft_set_type(c, cur), i + 1);
 		else if (ft_isflag(c))
-			cur->flags |= ft_get_flag(c);
+			cur->flags |= ft_get_flag(&format[i]);
 		else if (c == '*')
 			ft_validate_asteriks(&format[i], cur);
 		else if (ft_isdigit(c))

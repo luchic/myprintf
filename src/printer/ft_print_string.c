@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 20:31:55 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:43:52 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 20:29:32 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "libft.h"
 #include "ft_utils.h"
 
-int	print_string_in_prec(t_format *cur, char *str, int fd)
+static int	ft_get_str_len(t_format *cur, char *str)
 {
 	int	str_len;
 
@@ -22,6 +22,34 @@ int	print_string_in_prec(t_format *cur, char *str, int fd)
 		str_len = ft_min(cur->precision, (int)ft_strlen(str));
 	else
 		str_len = (int)ft_strlen(str);
+	return (str_len);
+}
+
+static int	ft_fill_if_zero(t_format *cur, char *str, int fd)
+{
+	int str_len;
+	int to_fill;
+
+	str_len = ft_get_str_len(cur, str);
+	if(cur->flags & FLAG_ZERO)
+		to_fill = ft_max(cur->width, str_len);
+	else
+		to_fill = str_len;
+
+	if (ft_fillspace(cur->width - to_fill, ' ', fd) == -1)
+		return (-1);
+	if (cur->flags & FLAG_ZERO && ft_fillspace(to_fill - str_len, '0', fd) == -1)
+		return (-1);
+	if (ft_putnstr_fd(str, str_len, fd) == -1)
+		return (-1);
+	return (0);
+}
+
+static int	print_string_in_prec(t_format *cur, char *str, int fd)
+{
+	int	str_len;
+
+	str_len = ft_get_str_len(cur, str);
 	if (cur->width == 0)
 		return (ft_putnstr_fd(str, str_len, fd));
 	if (cur->flags & FLAG_MINUS)
@@ -33,9 +61,7 @@ int	print_string_in_prec(t_format *cur, char *str, int fd)
 	}
 	else
 	{
-		if (ft_fillspace(cur->width - str_len, ' ', fd) == -1)
-			return (-1);
-		if (ft_putnstr_fd(str, str_len, fd) == -1)
+		if (ft_fill_if_zero(cur, str, fd) == -1)
 			return (-1);
 	}
 	return (ft_max(str_len, cur->width));
