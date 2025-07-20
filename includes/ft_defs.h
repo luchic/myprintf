@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 11:24:39 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:29:27 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 13:16:57 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,8 @@ typedef enum e_data
  FLAG_HASH 		= 1 << 3, // '#'
  FLAG_PLUS 		= 1 << 4, // '+'
  FLAG_SPACE 	= 1 << 5, // ' '
+ FLAG_PAST 		= 1 << 6, // '.*' For presision
+ FLAG_DAST 		= 1 << 7, // '*' For width
  * @retval None
  */
 typedef enum e_flags
@@ -58,6 +60,8 @@ typedef enum e_flags
 	FLAG_HASH = 1 << 3,
 	FLAG_PLUS = 1 << 4,
 	FLAG_SPACE = 1 << 5,
+	FLAG_PAST = 1 << 6,
+	FLAG_DAST = 1 << 7,
 }					t_flags;
 
 /**
@@ -70,6 +74,7 @@ typedef struct s_format
 	t_datatype		type;
 	int				precision;
 	int				width;
+	int				is_past_reverce;
 	unsigned int	flags;
 }					t_format;
 

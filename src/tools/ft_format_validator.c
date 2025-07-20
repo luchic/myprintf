@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 15:58:27 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 12:02:51 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 13:38:52 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ void	ft_reset(t_format *cur)
 	cur->type = NONE;
 	cur->width = 0;
 	cur->precision = 0;
+	cur->is_past_reverce = 0;
 }
 #if defined(__linux__)
 

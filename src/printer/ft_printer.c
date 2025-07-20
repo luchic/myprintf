@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:26 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 12:23:50 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/20 18:47:03 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,9 +82,53 @@ static int	print_format(t_format *cur, va_list ap, int fd)
 	return (-1);
 }
 
+static void	ft_asterisk_handler(t_format *cur, va_list ap)
+{
+	if (cur->flags & FLAG_DAST && !cur->is_past_reverce)
+	{
+		cur->width = va_arg(ap, int);
+		if (cur->width < 0)
+		{
+			cur->flags |= FLAG_MINUS;
+			cur->width = (int) (- (cur->width + 1) + 1);
+		}
+	}
+	else if (cur->flags & FLAG_DAST && cur->is_past_reverce)
+	{
+		cur->precision = va_arg(ap, int);
+		if (cur->precision < 0)
+		{
+			cur->flags &= ~(FLAG_PAST | FLAG_DOT);
+			cur->precision = 0;
+		}
+			// cur->precision = (int) (- (cur->precision + 1) + 1);
+	}
+	if (cur->flags & FLAG_PAST && !cur->is_past_reverce)
+	{
+		cur->precision = va_arg(ap, int);
+		if (cur->precision < 0)
+		{
+			cur->flags &= ~(FLAG_PAST | FLAG_DOT);
+			cur->precision = 0;
+		}
+			// cur->precision = (int) (- (cur->precision + 1) + 1);
+	}
+	else if (cur->flags & FLAG_PAST && cur->is_past_reverce)
+	{
+		cur->width = va_arg(ap, int);
+		if (cur->width < 0)
+		{
+			cur->flags |= FLAG_MINUS;
+			cur->width = (int) (- (cur->width + 1) + 1);
+		}
+	}
+
+}
+
 int	ft_print_format(t_format *cur, va_list ap, int fd)
 {
 	if (!cur || !ap)
 		return (-1);
+	ft_asterisk_handler(cur, ap);
 	return (print_format(cur, ap, fd));
 }
