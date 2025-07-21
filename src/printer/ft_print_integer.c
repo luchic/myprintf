@@ -6,13 +6,11 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 09:28:45 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:44:27 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/21 09:57:37 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-#include "ft_utils.h"
-#include <stdarg.h>
+#include "ft_printf.h"
 /*
 • %c Prints a single character.
 • %s Prints a string (as defined by the common C convention).
@@ -61,7 +59,7 @@ static int	ft_print_zero(int num, t_format *cur, int fd)
 		if (ft_print_zero_flag(num, cur, fd) == -1)
 			return (-1);
 	}
-	res = ft_putulnbr_base_fd((unsigned long)unum, "0123456789", fd);
+	res = ft_putulnbr_base_fd(unum, "0123456789", fd);
 	if (res == -1)
 		return (-1);
 	return (ft_max(res, cur->precision));

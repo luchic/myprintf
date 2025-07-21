@@ -6,12 +6,11 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 15:45:40 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 20:44:55 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/21 09:57:37 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_defs.h"
-#include "libft.h"
+#include "ft_printf.h"
 
 int	ft_get_datatype(char c)
 {

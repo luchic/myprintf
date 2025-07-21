@@ -6,13 +6,11 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 11:58:24 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 20:50:30 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/21 09:57:37 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_defs.h"
-#include "libft.h"
-#include <stdarg.h>
+#include "ft_printf.h"
 
 int	ft_fillspace(int size, char char_to_fill, int fd)
 {

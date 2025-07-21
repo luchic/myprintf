@@ -6,11 +6,11 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 11:58:26 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:59:13 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/21 09:57:37 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_defs.h"
+#include "ft_printf.h"
 
 int	ft_getsize_unsigned(unsigned long num, int base)
 {

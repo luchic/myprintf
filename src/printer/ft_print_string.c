@@ -6,13 +6,11 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 20:31:55 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 20:43:57 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/21 09:57:37 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_utils.h"
-#include "libft.h"
-#include <stdarg.h>
+#include "ft_printf.h"
 
 static int	ft_get_str_len(t_format *cur, char *str)
 {

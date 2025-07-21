@@ -6,12 +6,11 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:23:22 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 20:05:26 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/21 09:56:44 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-#include "ft_utils.h"
+#include "ft_printf.h"
 
 static size_t	skip_digit(const char *format, t_format *cur)
 {
@@ -32,7 +31,6 @@ static size_t	skip_digit(const char *format, t_format *cur)
 	return (i);
 }
 
-// TODO: I don't now how to handle the conflicts cases.
 static void	ft_validate_asteriks(const char *format, t_format *cur)
 {
 	if (*(format - 1) == '.')

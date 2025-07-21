@@ -6,12 +6,11 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 17:04:48 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:42:41 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/21 09:57:37 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-#include "ft_utils.h"
+#include "ft_printf.h"
 
 int	ft_puthex_fd(unsigned long num, int fd)
 {

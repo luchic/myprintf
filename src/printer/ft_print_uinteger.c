@@ -6,13 +6,11 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 15:27:36 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 11:43:28 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/21 09:57:37 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-#include "ft_utils.h"
-#include <stdarg.h>
+#include "ft_printf.h"
 
 static int	ft_putunsigend(unsigned int unum, t_format *cur, int fd)
 {

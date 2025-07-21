@@ -6,11 +6,11 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/09 17:26:50 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/18 18:15:48 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/21 09:56:21 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_vfprintf_fd.h"
+#include "ft_printf.h"
 
 int	ft_printf(const char *formant, ...)
 {
