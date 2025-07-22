@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 15:43:36 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/20 20:53:39 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/22 15:54:59 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 # define FT_UTILS_H
 
 # include "ft_defs.h"
-# include <stddef.h>
 # include <stdarg.h>
+# include <stddef.h>
 
 // ======== ft_format_utils.c ========
 int				ft_fillspace(int size, char char_to_fill, int fd);
@@ -42,5 +42,10 @@ void			ft_set_type(char c, t_format *cur);
 
 // ======== ft_platform_utils.c ========
 void			ft_null_check(void *ptr, t_format *cur);
+
+// ======== ft_ptr_format.c ========
+int				ft_size_ptr(void *ptr, t_format *cur);
+int				ft_print_nullptr(void *ptr, int fd);
+int				ft_puthex_fd(unsigned long num, int fd);
 
 #endif
