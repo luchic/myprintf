@@ -6,13 +6,13 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 15:27:36 by nluchini          #+#    #+#             */
-/*   Updated: 2025/07/21 09:57:37 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/07/22 15:42:15 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	ft_putunsigend(unsigned int unum, t_format *cur, int fd)
+static int	ft_putunsigned(unsigned int unum, t_format *cur, int fd)
 {
 	if (cur->format == 'x')
 		return (ft_putulnbr_base_fd(unum, "0123456789abcdef", fd));
@@ -43,7 +43,7 @@ static int	ft_print_uzero(unsigned int unum, t_format *cur, int fd)
 		if (ft_fillspace(cur->width - nsize, '0', fd) == -1)
 			return (-1);
 	}
-	res = ft_putunsigend(unum, cur, fd);
+	res = ft_putunsigned(unum, cur, fd);
 	if (res == -1)
 		return (-1);
 	return (ft_max(res, cur->precision));
@@ -92,7 +92,7 @@ int	ft_print_unit(va_list ap, t_format *cur, int fd)
 	int				is_error;
 	int				fl;
 
-	unum = va_arg(ap, int);
+	unum = va_arg(ap, unsigned int);
 	is_error = 0;
 	fl = cur->flags;
 	res = ft_uszie_output(unum, cur);
