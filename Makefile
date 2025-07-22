@@ -55,23 +55,23 @@ LIBFT = $(DLIBFT)/libft.a
 FT = ft
 
 # For tests
-MAIN = main.c
-TOUT = a.out
+# MAIN = main.c
+# TOUT = a.out
 
 # Header
 HEADER = includes
 
 # Compiler and flags
 CFLAGS = -Wall -Wextra -Werror -I$(HEADER)
-CDEGUG = -g -I$(HEADER) -o	$(TOUT)
+# CDEBUG = -g -I$(HEADER) -o	$(TOUT)
 CC = cc
 
 all : $(NAME)
 
 bonus : $(NAME)
 
-debug : $(MAIN) $(SRC_FILES) $(LIBFT)
-	$(CC) $(CDEGUG) $(MAIN) $(SRC_FILES) -L$(DLIBFT) -l$(FT)
+# debug : $(MAIN) $(SRC_FILES) $(LIBFT)
+# 	$(CC) $(CDEBUG) $(MAIN) $(SRC_FILES) -L$(DLIBFT) -l$(FT)
 
 $(NAME) : 	$(OBJ_FILES) $(LIBFT)
 	cp $(LIBFT) $(NAME)
