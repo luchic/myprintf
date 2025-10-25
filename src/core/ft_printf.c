@@ -16,7 +16,8 @@ int	ft_printf(const char *format, ...)
 {
 	int		res;
 	va_list	ap;
-
+	if (!format)
+		return (-1);
 	va_start(ap, format);
 	res = ft_vfprintf_fd(ap, format, 1);
 	va_end(ap);
